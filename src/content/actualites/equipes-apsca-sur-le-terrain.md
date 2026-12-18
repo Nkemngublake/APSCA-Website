@@ -5,9 +5,11 @@ summary: "À moto vers les communautés, dans les formations sanitaires ou au si
 topic: "Tuberculose"
 color: ocre
 place: "Yaoundé, région du Centre"
-image: /images/actualites/equipes-terrain-06.webp
+image: /images/actualites/equipes-terrain-couverture.webp
 imageAlt: "Trois membres de l’équipe APSCA devant la banderole de l’association, au siège d’Odza"
 gallery:
+  - src: /images/actualites/equipes-terrain-06.webp
+    alt: "Trois membres de l’équipe APSCA devant la banderole de l’association, au siège d’Odza"
   - src: /images/actualites/equipes-terrain-01.webp
     alt: "Un membre d’APSCA, en tenue de l’association, sur la moto utilisée pour les déplacements de terrain"
   - src: /images/actualites/equipes-terrain-02.webp
