@@ -1,13 +1,25 @@
 ---
-title: "Journée mondiale de lutte contre le sida : plus de 250 jeunes sensibilisés à Garoua"
-date: 2026-12-01
-summary: "Le 18 novembre 2026, l’antenne régionale du Nord d’APSCA a réuni plus de 250 adolescents et jeunes au Centre Multifonctionnel de Promotion des Jeunes de Garoua pour parler du VIH et des hépatites virales."
+title: "APSCA renforce les capacités des adolescents par le savoir : sensibilisation au VIH et aux hépatites à Garoua"
+date: 2026-11-18
+summary: "Le 18 novembre 2026, l’antenne régionale du Nord d’APSCA a sensibilisé plus de 250 adolescents et jeunes au VIH et aux hépatites virales, au Centre Multifonctionnel de Promotion des Jeunes de Garoua."
 topic: "VIH"
 color: rose
 place: "Garoua, région du Nord"
 image: /images/actualites/sida-garoua-01.webp
 imageAlt: "Des élèves lèvent la main pendant la séance de sensibilisation, au Centre Multifonctionnel de Promotion des Jeunes de Garoua"
 gallery:
+  - src: /images/actualites/jeunes-garoua-01.webp
+    alt: "Des élèves lèvent la main pour poser des questions pendant la séance"
+  - src: /images/actualites/jeunes-garoua-02.webp
+    alt: "Des pairs éducateurs présentent les travaux de groupe sur la transmission et la prévention du VIH"
+  - src: /images/actualites/jeunes-garoua-03.webp
+    alt: "Une membre d’APSCA accompagne un groupe d’élèves devant les tableaux de papier"
+  - src: /images/actualites/jeunes-garoua-04.webp
+    alt: "Une membre d’APSCA échange avec les élèves dans la salle"
+  - src: /images/actualites/jeunes-garoua-05.webp
+    alt: "Vue de la salle pendant la restitution des travaux de groupe"
+  - src: /images/actualites/jeunes-garoua-06.webp
+    alt: "Les groupes se préparent à la restitution en plénière"
   - src: /images/actualites/sida-garoua-02.webp
     alt: "Un pair éducateur présente un travail de groupe sur la prévention du VIH"
   - src: /images/actualites/sida-garoua-03.webp
@@ -24,24 +36,12 @@ gallery:
     alt: "L’équipe d’APSCA devant le Centre Multifonctionnel de Promotion des Jeunes de Garoua"
 ---
 
-En cette Journée mondiale de lutte contre le sida, nous voulons donner la parole aux jeunes.
+Dans le cadre des activités marquant le Mois Camerounais de Lutte contre le VIH/SIDA 2026, l’Action Pour la Promotion de la Santé au Cameroun (APSCA), à travers son antenne régionale du Nord, a organisé une séance de sensibilisation des adolescents et des jeunes sur le VIH et les hépatites, le 18 novembre 2026, au Centre Multifonctionnel de Promotion des Jeunes de Garoua, dans la région du Nord-Cameroun.
 
-Le 18 novembre 2026, dans le cadre du Mois Camerounais de lutte contre le VIH/SIDA, l’antenne régionale du Nord d’APSCA a organisé une séance de sensibilisation au Centre Multifonctionnel de Promotion des Jeunes de Garoua. Plus de 250 adolescents et jeunes y ont participé.
+Cette séance a permis de sensibiliser plus de 250 adolescents et jeunes, en leur fournissant des informations essentielles sur le VIH et les hépatites virales, notamment leurs modes de transmission, les stratégies de prévention, ainsi que l’importance du dépistage précoce, du diagnostic et de la prise en charge rapide des personnes dépistées positives.
 
-## Ce que les jeunes ont appris, ensemble
+Grâce à l’implication active des pairs éducateurs adolescents et des personnels de santé de première ligne expérimentés dans la prise en charge et l’accompagnement des personnes vivant avec le VIH, les participants ont bénéficié d’informations pratiques, fiables et adaptées à leurs réalités. Les discussions interactives en groupes, les exercices participatifs et les restitutions en plénière ont permis de créer un cadre d’apprentissage dynamique et participatif, favorisant les questions, le partage d’expériences et l’apprentissage entre pairs.
 
-- comment le VIH et les hépatites virales se transmettent, et comment ils ne se transmettent pas ;
-- comment se protéger ;
-- pourquoi se faire dépister tôt, et commencer vite le traitement si le test est positif.
+Au-delà de la sensibilisation, cette séance a contribué au renforcement des connaissances des adolescents, à la promotion de comportements éclairés en matière de recours aux services de santé et à la création de la demande pour les services de prévention, de dépistage et de traitement du VIH.
 
-## Des pairs éducateurs aux côtés des soignants
-
-La séance était animée par des pairs éducateurs adolescents, avec des personnels de santé de première ligne qui ont l’expérience de la prise en charge du VIH. Travaux de groupe, exercices pratiques et restitutions en plénière : les questions ont fusé.
-
-Une leçon ressort de cette journée. Les jeunes posent plus de questions, et de meilleures questions, quand la réponse vient d’un pair et qu’elle est confirmée par un agent de santé. Ce duo construit les connaissances et donne envie d’aller vers la prévention, le dépistage et le traitement.
-
-Le thème 2026 de la Journée mondiale de lutte contre le sida est « Mettre fin au sida commence par l’accès ». Pour les adolescents, l’accès commence par une information juste et un service de santé qui les accueille.
-
-> Une génération informée est une génération autonomisée.
-
-Le dépistage du VIH se fait au centre de santé : renseignez-vous près de chez vous.
+> Une génération informée est une génération autonomisée. Ensemble, donnons aux jeunes les connaissances et la confiance nécessaires pour prendre des décisions éclairées concernant leur santé.
