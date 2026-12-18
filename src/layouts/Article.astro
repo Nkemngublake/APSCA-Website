@@ -29,6 +29,17 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <div class="wrap narrow">
       <p class="standfirst">{d.summary}</p>
       <div class="prose"><slot /></div>
+      {d.gallery.length > 0 && (
+        <section class="gallery" aria-labelledby="photos">
+          <h2 id="photos">En images</h2>
+          <ul>
+            {d.gallery.map((g: any) => (
+              <li><a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="800" height="600" /></a></li>
+            ))}
+          </ul>
+          <p class="photo-note">Photos APSCA. Cliquez sur une photo pour l’agrandir.</p>
+        </section>
+      )}
       <aside class="share">
         <p>Partager cet article</p>
         <ul>
@@ -64,6 +75,12 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
   .cover-wrap { max-width: calc(1000px + 2 * var(--gutter)); }
   .standfirst { font-size: 1.3rem; line-height: 1.5; color: var(--ink); font-weight: 500; margin: 40px 0 28px; }
   .prose { font-size: 1.1rem; line-height: 1.7; }
+  .gallery { margin-top: 48px; }
+  .gallery h2 { font-size: 1.5rem; }
+  .gallery ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: right bottom; border-radius: 4px; }
+  .gallery a:hover img { opacity: .9; }
+  .photo-note { color: var(--muted); font-size: .9rem; margin-top: 10px; }
   .share { border-top: 1px solid var(--line); margin: 48px 0 72px; padding-top: 24px; }
   .share p { font-weight: 700; color: var(--ink); margin-bottom: 10px; }
   .share ul { list-style: none; padding: 0; margin: 0 0 28px; display: flex; gap: 12px; flex-wrap: wrap; }

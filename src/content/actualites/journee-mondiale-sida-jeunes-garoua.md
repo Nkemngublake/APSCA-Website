@@ -5,6 +5,23 @@ summary: "Le 18 novembre 2026, l’antenne régionale du Nord d’APSCA a réuni
 topic: "VIH"
 color: rose
 place: "Garoua, région du Nord"
+image: /images/actualites/sida-garoua-01.webp
+imageAlt: "Des élèves lèvent la main pendant la séance de sensibilisation, au Centre Multifonctionnel de Promotion des Jeunes de Garoua"
+gallery:
+  - src: /images/actualites/sida-garoua-02.webp
+    alt: "Un pair éducateur présente un travail de groupe sur la prévention du VIH"
+  - src: /images/actualites/sida-garoua-03.webp
+    alt: "L’équipe d’APSCA avec un groupe devant un tableau de papier sur la transmission du VIH"
+  - src: /images/actualites/sida-garoua-04.webp
+    alt: "Une agente de santé d’APSCA échange avec les élèves"
+  - src: /images/actualites/sida-garoua-05.webp
+    alt: "Les participants en plénière dans la grande salle"
+  - src: /images/actualites/sida-garoua-06.webp
+    alt: "Vue d’ensemble de la salle pendant la séance"
+  - src: /images/actualites/sida-garoua-07.webp
+    alt: "L’équipe d’APSCA devant une classe"
+  - src: /images/actualites/sida-garoua-08.webp
+    alt: "L’équipe d’APSCA devant le Centre Multifonctionnel de Promotion des Jeunes de Garoua"
 ---
 
 En cette Journée mondiale de lutte contre le sida, nous voulons donner la parole aux jeunes.

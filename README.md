@@ -29,6 +29,13 @@ Puis écrivez le texte en dessous. Les photos vont dans `public/images/actualite
 
 Règles : aucun chiffre sans source, accord écrit des personnes photographiées, visages des mineurs floutés sauf accord des parents.
 
+**Toute photo publiée porte le logo APSCA** (badge blanc en bas à droite). Préparez les photos avec le script fourni, qui les redimensionne, ajoute le logo et les convertit en WebP :
+
+```
+pip install pillow
+python3 tools/brand_photos.py public/images/actualites --prefix nom-de-l-activite photo1.jpg photo2.jpg
+```
+
 ## Autres contenus
 
 - Coordonnées, réseaux sociaux, objectifs et projets : `src/data/site.ts`

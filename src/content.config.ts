@@ -11,6 +11,7 @@ const article = z.object({
   image: z.string().optional(),    // path in /public, e.g. /images/actualites/csu-garoua.webp
   imageAlt: z.string().optional(),
   place: z.string().optional(),
+  gallery: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),  // extra photos shown under the text
   draft: z.boolean().default(false),
 });
 

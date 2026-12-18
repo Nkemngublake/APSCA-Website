@@ -5,6 +5,19 @@ summary: "Le 3 novembre 2026 à Garoua, APSCA a pris part à la réunion de conc
 topic: "CSU"
 color: indigo
 place: "Garoua, région du Nord"
+image: /images/actualites/csu-garoua-couverture.webp
+imageAlt: "Participants de la réunion de concertation devant la Délégation Régionale de la Santé Publique du Nord, à Garoua"
+gallery:
+  - src: /images/actualites/csu-garoua-01.webp
+    alt: "Photo de groupe des participants devant la Délégation Régionale de la Santé Publique du Nord"
+  - src: /images/actualites/csu-garoua-02.webp
+    alt: "Les participants autour de la table pendant la réunion"
+  - src: /images/actualites/csu-garoua-03.webp
+    alt: "Vue de la salle de réunion, organisations de la société civile et organisations à base communautaire"
+  - src: /images/actualites/csu-garoua-04.webp
+    alt: "Participants prenant des notes pendant les échanges"
+  - src: /images/actualites/csu-garoua-05.webp
+    alt: "Présentation de la Couverture Santé Universelle, phase I"
 ---
 
 Le mardi 3 novembre 2026, APSCA a répondu à l’invitation du Délégué Régional de la Santé Publique du Nord. Il réunissait à Garoua les organisations de la société civile (OSC) et les organisations à base communautaire (OBC) de la région pour une réunion de concertation et de mobilisation autour de la Couverture Santé Universelle (CSU). Il présidait lui-même la rencontre.
