@@ -16,8 +16,29 @@ export const nav = [
   { href: '/expertise', label: 'Expertise' },
   { href: '/projets', label: 'Projets' },
   { href: '/actualites', label: 'Actualités' },
+  { href: '/evenements', label: 'Événements' },
   { href: '/conseils-sante', label: 'Conseils santé' },
   { href: '/nous-rejoindre', label: 'Carrières' },
+];
+
+// Main menu with sub-menus (header)
+export const menu = [
+  { label: 'Qui sommes-nous', href: '/a-propos', intro: 'Une ONG camerounaise et un consortium de consultants en santé publique.', links: [
+    { href: '/a-propos', label: 'Notre mission' },
+    { href: '/a-propos#objectifs', label: 'Nos objectifs stratégiques' },
+    { href: '/projets', label: 'Nos projets' },
+    { href: '/nous-rejoindre', label: 'Carrières' },
+    { href: '/contact', label: 'Contact' },
+  ] },
+  { label: 'Notre expertise', href: '/expertise', intro: 'Gestion de projets, mise en œuvre, conformité, suivi-évaluation, recherche.', links: 'services' },
+  { label: 'Santé', href: '/conseils-sante', intro: 'Des conseils clairs pour protéger votre santé et celle de votre famille.', links: [
+    { href: '/conseils-sante', label: 'Tous les conseils santé' },
+  ], fromConseils: true },
+  { label: 'Salle de presse', href: '/actualites', intro: 'Nos activités, nos événements et nos webinaires.', links: [
+    { href: '/actualites', label: 'Actualités' },
+    { href: '/evenements', label: 'Événements et webinaires' },
+    { href: '/rss.xml', label: 'Flux RSS' },
+  ] },
 ];
 
 // Strategic objectives (from APSCA's statutes as shown on the previous site)

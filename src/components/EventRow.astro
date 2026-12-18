@@ -1,0 +1,33 @@
+---
+import { dayParts, formatTime } from '../lib/content';
+interface Props { entry: any; past?: boolean; }
+const { entry, past = false } = Astro.props;
+const d = entry.data;
+const p = dayParts(d.start);
+---
+<article class:list={['ev', { past }]}>
+  <time class="date" datetime={d.start.toISOString()}><span class="day">{p.day}</span><span class="month">{p.month} {p.year}</span></time>
+  <div class="body">
+    <p class="meta"><span class="fmt">{d.format}</span>{!past && <span>{formatTime(d.start)} (heure du Cameroun)</span>}{d.place && <span>{d.place}</span>}</p>
+    <h3><a href={`/evenements/${entry.id}`}>{d.title}</a></h3>
+    <p class="sum">{d.summary}</p>
+  </div>
+  <div class="cta">
+    {!past && d.registration && <a class="btn btn--solid" href={d.registration} target="_blank" rel="noopener">S’inscrire</a>}
+    {past && d.recording && <a class="btn btn--line" href={d.recording} target="_blank" rel="noopener">Voir le replay</a>}
+  </div>
+</article>
+<style>
+  .ev { display: grid; grid-template-columns: 110px 1fr auto; gap: 28px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .date { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--indigo); color: #fff; border-radius: 4px; padding: 14px 8px; line-height: 1; }
+  .past .date { background: var(--muted); }
+  .day { font-variation-settings: 'wdth' 125; font-weight: 800; font-size: 2.2rem; }
+  .month { font-size: .85rem; margin-top: 6px; text-transform: lowercase; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem; color: var(--muted); margin-bottom: 4px; }
+  .fmt { color: var(--indigo); font-weight: 700; }
+  h3 { margin: 0 0 6px; font-variation-settings: 'wdth' 108; }
+  h3 a { color: var(--ink); text-decoration: none; }
+  h3 a:hover { color: var(--indigo); text-decoration: underline; text-decoration-color: var(--sky); }
+  .sum { color: var(--muted); margin: 0; max-width: 64ch; }
+  @media (max-width: 720px) { .ev { grid-template-columns: 76px 1fr; } .cta { grid-column: 2; } .day { font-size: 1.7rem; } }
+</style>

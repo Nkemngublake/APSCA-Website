@@ -1,23 +1,59 @@
 ---
-import { nav } from '../data/site';
+import { menu, services, site } from '../data/site';
+import { published } from '../lib/content';
+import Social from './Social.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const conseils = (await published('conseils')).slice(0, 5);
+const items = menu.map((m) => ({
+  ...m,
+  links: m.links === 'services'
+    ? [...services.map((s) => ({ href: `/expertise#${s.slug}`, label: s.title })), { href: '/collaborer', label: 'Demander notre appui' }]
+    : [...(m.fromConseils ? conseils.map((c) => ({ href: `/conseils-sante/${c.id}`, label: c.data.title })) : []), ...(m.links as any[])],
+}));
+const active = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
+<div class="topbar">
+  <div class="wrap tb">
+    <p>Siège : {site.city}</p>
+    <div class="tb-right">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <Social light size={16} />
+      <span class="lang" title="Langue du site">FR</span>
+    </div>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap bar">
     <a href="/" class="brand" aria-label="APSCA, page d'accueil">
-      <img src="/logo-mark.png" alt="" width="44" height="44" />
+      <img src="/logo-mark.png" alt="" width="48" height="48" />
       <span class="brand-text"><strong>APSCA</strong><small>Action pour la Promotion de la Santé au Cameroun</small></span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+      <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
     </button>
     <nav id="menu" class="menu" aria-label="Navigation principale">
-      <ul>
-        {nav.map((item) => (
-          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+      <ul class="top">
+        {items.map((m, i) => (
+          <li class="has-sub">
+            <button type="button" class="sub-btn" aria-expanded="false" aria-controls={`sub-${i}`} data-active={m.links.some((l: any) => active(l.href.split('#')[0])) || active(m.href) ? 'true' : undefined}>
+              {m.label}<span class="chev" aria-hidden="true"></span>
+            </button>
+            <div class="sub" id={`sub-${i}`}>
+              <div class="wrap sub-grid">
+                <div class="sub-intro">
+                  <p class="sub-title">{m.label}</p>
+                  <p>{m.intro}</p>
+                  <a class="text-link" href={m.href}>Découvrir</a>
+                </div>
+                <ul class="sub-links">
+                  {m.links.map((l: any) => <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}
+                </ul>
+              </div>
+            </div>
+          </li>
         ))}
       </ul>
-      <a href="/collaborer" class="btn btn--solid menu-cta" aria-current={path === "/collaborer" ? "page" : undefined}>Collaborer</a>
+      <a href="/collaborer" class="btn btn--solid menu-cta">Collaborer</a>
     </nav>
   </div>
 </header>
@@ -30,35 +66,75 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     btn.setAttribute('aria-expanded', String(!open));
     menu?.classList.toggle('open', !open);
   });
+  const subs = [...document.querySelectorAll<HTMLButtonElement>('.sub-btn')];
+  const closeAll = (except?: HTMLButtonElement) => subs.forEach((b) => { if (b !== except) b.setAttribute('aria-expanded', 'false'); });
+  subs.forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = b.getAttribute('aria-expanded') === 'true';
+    closeAll(b);
+    b.setAttribute('aria-expanded', String(!open));
+  }));
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.has-sub')) closeAll(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = subs.find((b) => b.getAttribute('aria-expanded') === 'true');
+    if (open) { closeAll(); open.focus(); }
+  });
 </script>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+  .topbar { background: var(--ink); color: #b9c8e0; font-size: .85rem; }
+  .tb { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 38px; }
+  .tb p { margin: 0; }
+  .tb-right { display: flex; align-items: center; gap: 20px; }
+  .tb-right > a { color: #cfe3f6; text-decoration: none; }
+  .tb-right > a:hover { color: #fff; }
+  .tb-right :global(.social span) { display: none; }
+  .lang { border: 1px solid #3b4d78; border-radius: 4px; padding: 1px 7px; font-weight: 700; color: #fff; }
+  .site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 82px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-  .brand img { width: 44px; height: 44px; }
+  .brand img { width: 48px; height: 48px; }
   .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-  .brand-text strong { font-size: 1.35rem; font-variation-settings: 'wdth' 125; font-weight: 800; letter-spacing: .02em; color: var(--indigo); }
-  .brand-text small { font-size: .72rem; color: var(--muted); max-width: 190px; }
-  .menu { display: flex; align-items: center; gap: 28px; }
-  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; }
-  .menu ul a { color: var(--text); text-decoration: none; font-weight: 560; padding: 6px 0; border-bottom: 2px solid transparent; }
-  .menu ul a:hover { color: var(--indigo); }
-  .menu ul a[aria-current='page'] { color: var(--indigo); border-color: var(--sky); }
-  .menu-cta { padding: 11px 18px; }
+  .brand-text strong { font-size: 1.45rem; font-variation-settings: 'wdth' 125; font-weight: 800; letter-spacing: .02em; color: var(--indigo); }
+  .brand-text small { font-size: .72rem; color: var(--muted); max-width: 200px; }
+  .menu { display: flex; align-items: center; gap: 22px; }
+  .top { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+  .sub-btn { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 28px 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; border-bottom: 3px solid transparent; }
+  .sub-btn:hover, .sub-btn[aria-expanded='true'] { color: var(--indigo); border-color: var(--sky); }
+  .sub-btn[data-active] { color: var(--indigo); }
+  .chev { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+  .sub-btn[aria-expanded='true'] .chev { transform: rotate(-135deg) translateY(-1px); }
+  .sub { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-top: 1px solid var(--line); border-bottom: 4px solid var(--indigo); box-shadow: 0 24px 40px -24px rgba(13, 26, 58, .35); }
+  .sub-btn[aria-expanded='true'] + .sub { display: block; }
+  .sub-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; padding-top: 32px; padding-bottom: 36px; }
+  .sub-title { font-variation-settings: 'wdth' 120; font-weight: 800; font-size: 1.6rem; color: var(--indigo); margin-bottom: 8px; }
+  .sub-intro p:not(.sub-title) { color: var(--muted); }
+  .sub-links { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
+  .sub-links li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+  .sub-links a { display: block; padding: 11px 0; color: var(--ink); text-decoration: none; font-weight: 560; }
+  .sub-links a:hover, .sub-links a[aria-current='page'] { color: var(--indigo); }
+  .menu-cta { padding: 12px 20px; }
   .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font: inherit; font-weight: 600; color: var(--ink); align-items: center; gap: 10px; cursor: pointer; }
   .menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 18px; height: 2px; background: currentColor; position: relative; }
   .menu-icon::before, .menu-icon::after { content: ''; position: absolute; left: 0; }
   .menu-icon::before { top: -6px; } .menu-icon::after { top: 6px; }
 
-  @media (max-width: 1020px) {
+  @media (max-width: 1100px) {
     .brand-text small { display: none; }
+    .tb p { display: none; }
+    .tb { justify-content: flex-end; }
     .menu-btn { display: inline-flex; }
-    .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); padding: 12px var(--gutter) 24px; flex-direction: column; align-items: stretch; gap: 12px; }
+    .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 24px; flex-direction: column; align-items: stretch; gap: 12px; max-height: calc(100vh - 120px); overflow-y: auto; }
     .menu.open { display: flex; }
-    .menu ul { flex-direction: column; gap: 0; }
-    .menu ul a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
-    .menu ul a[aria-current='page'] { border-color: var(--line); }
+    .top { flex-direction: column; gap: 0; }
+    .sub-btn { width: 100%; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+    .sub { position: static; box-shadow: none; border: 0; }
+    .sub-grid { grid-template-columns: 1fr; gap: 8px; padding: 4px 0 12px; }
+    .sub-intro { display: none; }
+    .sub-links { columns: 1; }
+    .sub-links a { padding: 12px 12px; }
     .menu-cta { justify-content: center; }
   }
+  @media (max-width: 560px) { .tb-right > a { display: none; } }
 </style>

@@ -36,6 +36,10 @@ pip install pillow
 python3 tools/brand_photos.py public/images/actualites --prefix nom-de-l-activite photo1.jpg photo2.jpg
 ```
 
+## Annoncer un événement ou un webinaire
+
+Copiez `src/content/evenements/_modele-webinaire.md`, renommez-le (par exemple `2027-01-webinaire-donnees-vih.md`), remplissez la date et l’heure (heure du Cameroun, `+01:00`), le lien d’inscription, et mettez `draft: false`. L’événement apparaît sur l’accueil et sur /evenements, avec un bouton « Ajouter à mon agenda ». Après l’événement, ajoutez `recording:` avec le lien du replay.
+
 ## Autres contenus
 
 - Coordonnées, réseaux sociaux, objectifs et projets : `src/data/site.ts`

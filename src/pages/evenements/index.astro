@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import EventRow from '../../components/EventRow.astro';
+import Social from '../../components/Social.astro';
+import { events } from '../../lib/content';
+import { site } from '../../data/site';
+const { upcoming, past } = await events();
+const subject = encodeURIComponent('Recevoir les invitations aux webinaires APSCA');
+---
+<Base title="Événements et webinaires" description="Webinaires, ateliers et rencontres organisés par APSCA et ses partenaires.">
+  <PageHead title="Événements et webinaires" intro="Webinaires, ateliers de formation et rencontres sur la santé publique, ouverts aux professionnels, aux partenaires et aux communautés." />
+  <section class="section">
+    <div class="wrap">
+      <h2>À venir</h2>
+      {upcoming.length ? upcoming.map((e) => <EventRow entry={e} />) : (
+        <div class="empty">
+          <p><strong>Aucun événement n’est programmé pour le moment.</strong></p>
+          <p>Nos prochains webinaires seront annoncés ici et sur nos réseaux sociaux. Vous pouvez aussi demander à recevoir les invitations par email.</p>
+          <p class="actions"><a class="btn btn--solid" href={`mailto:${site.email}?subject=${subject}`}>Recevoir les invitations</a></p>
+          <Social />
+        </div>
+      )}
+      {past.length > 0 && (<>
+        <h2 class="past-title">Événements passés</h2>
+        {past.map((e) => <EventRow entry={e} past />)}
+      </>)}
+    </div>
+  </section>
+  <section class="section section--mist">
+    <div class="wrap two">
+      <div>
+        <h2>Organiser un webinaire avec APSCA</h2>
+        <p class="lead">Vous souhaitez partager les résultats d’un projet, former des équipes à distance ou animer un débat sur une question de santé publique ? Nous pouvons co-organiser l’événement avec vous.</p>
+      </div>
+      <p><a class="btn btn--solid" href="/collaborer">Proposer un événement</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .empty { background: var(--mist); border-left: 4px solid var(--sky); padding: 24px 28px; max-width: 760px; }
+  .empty .actions { margin: 18px 0; }
+  .past-title { margin-top: 56px; }
+  .two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: center; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>

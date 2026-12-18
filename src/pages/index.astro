@@ -1,37 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
-import ArticleCard from '../components/ArticleCard.astro';
 import Cover from '../components/Cover.astro';
+import EventRow from '../components/EventRow.astro';
 import Social from '../components/Social.astro';
-import { site, domaines, projets, services } from '../data/site';
-import { published, formatDate } from '../lib/content';
+import { site, services } from '../data/site';
+import { published, events, formatDate, kindPath, kindLabel } from '../lib/content';
 
 const actus = await published('actualites');
 const conseils = await published('conseils');
-const une = actus[0];
+const { upcoming } = await events();
+const [une] = actus;
+const latest = [
+  ...actus.map((e) => ({ e, kind: 'actualites' as const })),
+  ...conseils.map((e) => ({ e, kind: 'conseils' as const })),
+]
+  .filter((x) => x.e.id !== une?.id)
+  .sort((a, b) => b.e.data.date.getTime() - a.e.data.date.getTime())
+  .slice(0, 5);
+const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
 ---
 <Base>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1>Ensemble pour la santé de nos communautés.</h1>
-        <p class="lead">APSCA, Action pour la Promotion de la Santé au Cameroun, est une ONG apolitique, laïque et à but non lucratif, et un consortium de consultants en santé publique. Nous agissons au plus près des familles, et nous accompagnons nos partenaires en gestion de projets, suivi-évaluation et recherche.</p>
-        <div class="actions">
-          <a class="btn btn--solid" href="/a-propos">Découvrir APSCA</a>
-          <a class="btn btn--line" href="/actualites">Lire nos actualités</a>
-        </div>
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-img" src="/images/hero-csu-garoua.webp" alt="" width="2000" height="836" fetchpriority="high" />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <h1 id="hero-title">Ensemble pour la santé de nos communautés.</h1>
+      <p class="hero-lead">ONG camerounaise et consortium de consultants en santé publique, APSCA agit au plus près des familles et accompagne ses partenaires, de la conception d’un projet à l’évaluation de ses résultats.</p>
+      <div class="actions">
+        <a class="btn btn--white" href="/expertise">Notre expertise</a>
+        <a class="btn btn--light" href="/collaborer">Collaborer avec nous</a>
       </div>
-      {une && (
-        <aside class="une" aria-labelledby="une-titre">
-          <p class="une-label">À la une</p>
-          <a href={`/actualites/${une.id}`} class="une-link">
-            <Cover topic={une.data.topic} color={une.data.color} image={une.data.image} alt={une.data.imageAlt} eager />
-            <p class="une-date"><time datetime={une.data.date.toISOString()}>{formatDate(une.data.date)}</time></p>
-            <h2 id="une-titre">{une.data.title}</h2>
-          </a>
-        </aside>
-      )}
     </div>
+    <p class="credit wrap">Réunion de concertation des organisations de la société civile sur la Couverture Santé Universelle, Garoua, 3 novembre 2026. Photo APSCA.</p>
   </section>
 
   <section class="facts" aria-label="APSCA en bref">
@@ -42,12 +42,51 @@ const une = actus[0];
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="news-title">Dernières nouvelles</h2>
+        <a class="text-link" href="/actualites">Toutes les actualités</a>
+      </div>
+      <div class="news">
+        {une && (
+          <a class="feature" href={`/actualites/${une.id}`}>
+            <Cover topic={une.data.topic} color={une.data.color} image={une.data.image} alt={une.data.imageAlt} />
+            <p class="tag">Actualité <time datetime={une.data.date.toISOString()}>{formatDate(une.data.date)}</time></p>
+            <h3>{une.data.title}</h3>
+            <p class="sum">{une.data.summary}</p>
+          </a>
+        )}
+        <ul class="latest">
+          {latest.map(({ e, kind }) => (
+            <li>
+              <p class="tag">{kindLabel[kind]} <time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time></p>
+              <a href={`${kindPath[kind]}/${e.id}`}>{e.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="hl-title">
+    <div class="wrap">
+      <h2 id="hl-title">À découvrir</h2>
+      <ul class="highlights">
+        <li><a href="/expertise"><img src="/images/projets/asc-formation-illustration.webp" alt="" loading="lazy" width="1536" height="1024" /><h3>Notre expertise</h3><p>Sept domaines de service pour vos projets de santé.</p></a></li>
+        <li><a href="/conseils-sante"><Cover topic="Conseils santé" color="eau" /><h3>Conseils santé</h3><p>Choléra, grossesse, vaccination, cancer du sein et plus.</p></a></li>
+        <li><a href="/evenements"><img src="/images/projets/vih-sensibilisation-illustration.webp" alt="" loading="lazy" width="1536" height="1024" /><h3>Événements et webinaires</h3><p>Nos rencontres, formations et webinaires.</p></a></li>
+        <li><a href="/projets"><img src="/images/projets/tuberculose-illustration.webp" alt="" loading="lazy" width="1536" height="1024" /><h3>Nos projets</h3><p>Suivi communautaire, VIH, tuberculose, agents de santé.</p></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="exp-title">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2>Notre expertise</h2>
-          <p class="lead">Nos consultants accompagnent institutions, bailleurs et ONG, de la conception d’un projet à l’évaluation de ses résultats.</p>
+          <h2 id="exp-title">Notre expertise</h2>
+          <p class="lead">Nos consultants accompagnent institutions, bailleurs, ONG et chercheurs.</p>
         </div>
         <a class="text-link" href="/expertise">Toute notre expertise</a>
       </div>
@@ -60,108 +99,99 @@ const une = actus[0];
     </div>
   </section>
 
-  <section class="section section--mist">
+  <section class="section section--mist" aria-labelledby="ev-title">
     <div class="wrap">
       <div class="section-head">
-        <h2>Nos domaines d’action</h2>
-        <a class="text-link" href="/a-propos">Notre mission</a>
+        <h2 id="ev-title">Événements et webinaires</h2>
+        <a class="text-link" href="/evenements">Tous les événements</a>
       </div>
-      <ul class="domaines">
-        {domaines.map((d) => (
-          <li><h3>{d.title}</h3><p>{d.text}</p></li>
-        ))}
-      </ul>
+      {upcoming.length ? upcoming.slice(0, 3).map((e) => <EventRow entry={e} />) : (
+        <div class="ev-empty">
+          <p><strong>Nos prochains webinaires seront annoncés ici.</strong> Formations à distance, partage de résultats de projets, débats sur la santé publique : inscrivez-vous pour recevoir les invitations.</p>
+          <a class="btn btn--solid" href={`mailto:${site.email}?subject=${encodeURIComponent('Recevoir les invitations aux webinaires APSCA')}`}>Recevoir les invitations</a>
+        </div>
+      )}
     </div>
   </section>
 
-  {actus.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Actualités</h2>
-          <a class="text-link" href="/actualites">Toutes les actualités</a>
-        </div>
-        <div class="cards">
-          {actus.slice(0, 3).map((a) => <ArticleCard href={`/actualites/${a.id}`} data={a.data} />)}
-        </div>
+  <section class="panels" aria-label="Travailler avec APSCA">
+    <div class="panel">
+      <img src="/images/projets/suivi-communautaire-illustration.webp" alt="" loading="lazy" width="1536" height="1024" />
+      <div class="panel-text">
+        <h2>Collaborer</h2>
+        <p>Missions de consultance, études, suivi-évaluation, appui à la mise en œuvre : nos experts travaillent avec vous.</p>
+        <a class="btn btn--solid" href="/collaborer">Demander notre appui</a>
       </div>
-    </section>
-  )}
-
-  <section class="section section--mist">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2>Conseils santé</h2>
-          <p class="lead">Des gestes simples pour se protéger, expliqués clairement.</p>
-        </div>
-        <a class="text-link" href="/conseils-sante">Tous les conseils</a>
+    </div>
+    <div class="panel flip">
+      <img src="/images/actualites/csu-garoua-couverture.webp" alt="" loading="lazy" width="1600" height="1000" />
+      <div class="panel-text">
+        <h2>Devenir partenaire</h2>
+        <p>Institutions publiques, partenaires techniques et financiers, organisations communautaires : construisons ensemble des programmes utiles aux familles.</p>
+        <a class="btn btn--solid" href="/contact">Nous contacter</a>
       </div>
-      <div class="cards">
-        {conseils.slice(0, 3).map((c) => <ArticleCard href={`/conseils-sante/${c.id}`} data={c.data} />)}
+    </div>
+    <div class="panel">
+      <img src="/images/actualites/sida-garoua-08.webp" alt="" loading="lazy" width="1100" height="1467" class="tall" />
+      <div class="panel-text">
+        <h2>Rejoindre l’équipe</h2>
+        <p>Professionnels de santé, agents communautaires, spécialistes des données et de la recherche : proposez votre candidature.</p>
+        <a class="btn btn--solid" href="/nous-rejoindre">Voir les opportunités</a>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Nos projets</h2>
-        <a class="text-link" href="/projets">Voir les projets</a>
-      </div>
-      <ul class="projets">
-        {projets.map((p) => (
-          <li>
-            <span class="period">{p.period}</span>
-            <h3>{p.title}</h3>
-            <span class="domain">{p.domain}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="join">
-    <div class="wrap join-grid">
+  <section class="newsletter" aria-labelledby="nl-title">
+    <div class="wrap nl-grid">
       <div>
-        <h2>Travaillons ensemble</h2>
-        <p>Institutions, partenaires techniques et financiers, ONG, chercheurs, organisations communautaires : parlons de vos projets de santé, de vos besoins en consultance ou d’un partenariat.</p>
-        <div class="actions">
-          <a class="btn btn--light" href="/collaborer">Collaborer avec nous</a>
-          <a class="btn btn--light" href="/nous-rejoindre">Rejoindre l’équipe</a>
-        </div>
+        <h2 id="nl-title">Recevez nos actualités</h2>
+        <p>Nos activités, nos conseils santé et les invitations à nos webinaires, une à deux fois par mois.</p>
       </div>
-      <div class="follow">
-        <h3>Suivez nos activités</h3>
-        <p>Chaque semaine, nos conseils santé et nos actions sur le terrain.</p>
-        <Social light size={26} />
+      <div class="nl-actions">
+        <a class="btn btn--white" href={`mailto:${site.email}?subject=${subscribe}`}>M’inscrire par email</a>
+        <Social light size={24} />
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { padding: clamp(48px, 7vw, 96px) 0 clamp(48px, 6vw, 80px); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: end; }
-  .hero h1 { font-size: clamp(2.2rem, 5.4vw, 4.7rem); font-variation-settings: 'wdth' 118; line-height: 1; color: var(--indigo); margin-bottom: 28px; max-width: 13ch; overflow-wrap: break-word; hyphens: manual; }
+  .hero { position: relative; min-height: clamp(520px, 78vh, 760px); display: flex; flex-direction: column; justify-content: flex-end; color: #fff; overflow: hidden; }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 26, 58, .88) 0%, rgba(13, 26, 58, .62) 45%, rgba(13, 26, 58, .1) 80%), linear-gradient(0deg, rgba(13, 26, 58, .55), transparent 40%); }
+  .hero-inner { position: relative; width: 100%; padding-top: 80px; padding-bottom: 40px; }
+  .hero h1 { color: #fff; font-size: clamp(2.5rem, 6vw, 5rem); font-variation-settings: 'wdth' 120; line-height: 1; max-width: 13ch; margin-bottom: 22px; }
+  .hero-lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 54ch; color: #e3ecf8; }
   .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
-  .une { border-top: 4px solid var(--indigo); padding-top: 16px; }
-  .une-label { font-weight: 700; color: var(--indigo); margin: 0 0 14px; }
-  .une-link { display: block; text-decoration: none; color: inherit; }
-  .une-date { color: var(--muted); font-size: .9rem; margin: 14px 0 4px; }
-  .une h2 { font-size: 1.45rem; font-variation-settings: 'wdth' 108; margin: 0; }
-  .une-link:hover h2 { text-decoration: underline; text-decoration-color: var(--sky); text-underline-offset: 4px; }
+  :global(.btn--white) { background: #fff; color: var(--indigo); border-color: #fff; }
+  :global(.btn--white:hover) { background: var(--mist); color: var(--ink); border-color: var(--mist); }
+  .credit { position: relative; width: 100%; font-size: .8rem; color: #c8d6ea; margin: 0 auto 18px; }
 
   .facts { background: var(--indigo); color: #d8e6f7; }
   .facts-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .facts p { margin: 0; padding: 28px 28px 28px 0; font-size: .98rem; }
+  .facts p { margin: 0; padding: 26px 28px 26px 0; font-size: .98rem; }
   .facts p + p { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.22); }
   .facts strong { display: block; color: #fff; font-size: 1.1rem; font-variation-settings: 'wdth' 112; margin-bottom: 4px; }
 
-  .domaines { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 56px; }
-  .domaines li { border-top: 1px solid var(--line); padding: 22px 0 10px; }
-  .domaines h3 { font-variation-settings: 'wdth' 112; margin-bottom: 6px; }
-  .domaines p { color: var(--muted); margin: 0; max-width: 52ch; }
+  .news { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
+  .feature { text-decoration: none; color: inherit; }
+  .feature h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-variation-settings: 'wdth' 112; margin: 6px 0 10px; }
+  .feature:hover h3 { color: var(--indigo); text-decoration: underline; text-decoration-color: var(--sky); text-underline-offset: 4px; }
+  .sum { color: var(--muted); }
+  .tag { display: flex; gap: 12px; font-size: .86rem; font-weight: 700; color: var(--indigo); margin: 16px 0 0; }
+  .tag time { font-weight: 400; color: var(--muted); }
+  .latest { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .latest li { padding: 16px 0 18px; border-bottom: 1px solid var(--line); }
+  .latest .tag { margin: 0 0 6px; }
+  .latest a { color: var(--ink); text-decoration: none; font-weight: 650; font-size: 1.1rem; line-height: 1.3; font-variation-settings: 'wdth' 104; }
+  .latest a:hover { color: var(--indigo); text-decoration: underline; text-decoration-color: var(--sky); }
+
+  .highlights { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .highlights a { display: block; height: 100%; background: #fff; text-decoration: none; color: inherit; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
+  .highlights img, .highlights :global(.cover) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; }
+  .highlights h3 { margin: 16px 18px 6px; color: var(--indigo); font-variation-settings: 'wdth' 112; }
+  .highlights p { margin: 0 18px 20px; color: var(--muted); font-size: .95rem; }
+  .highlights a:hover h3 { text-decoration: underline; text-decoration-color: var(--sky); text-underline-offset: 4px; }
 
   .expertise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--line); border: 2px solid var(--line); }
   .expertise li { background: #fff; }
@@ -174,31 +204,36 @@ const une = actus[0];
   .expertise .ask h3 { color: #fff; }
   .expertise .ask p { color: #d8e6f7; margin-bottom: 18px; }
   .expertise .ask .btn { padding: 10px 14px; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
 
-  .projets { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
-  .projets li { display: grid; grid-template-columns: 180px 1fr auto; gap: 24px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
-  .projets h3 { margin: 0; font-variation-settings: 'wdth' 108; }
-  .period { color: var(--muted); font-size: .95rem; }
-  .domain { color: var(--indigo); font-weight: 600; font-size: .92rem; }
+  .ev-empty { display: flex; gap: 32px; align-items: center; justify-content: space-between; background: #fff; border-left: 4px solid var(--sky); padding: 24px 28px; flex-wrap: wrap; }
+  .ev-empty p { margin: 0; max-width: 70ch; }
 
-  .join { background: var(--ink); color: #d0dbee; padding: clamp(56px, 8vw, 96px) 0; border-bottom: 1px solid #26365c; }
-  .join h2, .join h3 { color: #fff; }
-  .join-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: end; }
-  .join p { max-width: 56ch; }
-  .follow { border-left: 1px solid #2c3d66; padding-left: 40px; }
+  .panel { display: grid; grid-template-columns: 1fr 1fr; height: 460px; }
+  .panel img { width: 100%; height: 100%; object-fit: cover; }
+  .panel img.tall { object-position: center 75%; }
+  .panel-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(32px, 6vw, 88px); background: #fff; }
+  .panel:nth-child(2) .panel-text { background: var(--mist); }
+  .panel-text h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); color: var(--indigo); }
+  .panel-text p { color: var(--muted); max-width: 46ch; margin-bottom: 24px; font-size: 1.08rem; }
+  .flip img { order: 2; }
 
-  @media (max-width: 900px) {
-    .hero-grid, .join-grid { grid-template-columns: 1fr; }
+  .newsletter { background: var(--indigo); color: #d8e6f7; padding: 56px 0; }
+  .newsletter h2 { color: #fff; margin-bottom: 8px; }
+  .newsletter p { margin: 0; }
+  .nl-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+  .nl-actions { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+
+  @media (max-width: 1000px) { .highlights { grid-template-columns: repeat(2, 1fr); } .expertise { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 860px) {
+    .news, .nl-grid { grid-template-columns: 1fr; }
     .facts-grid { grid-template-columns: 1fr; }
-    .facts p, .facts p + p { padding: 18px 0; border-left: 0; }
+    .facts p, .facts p + p { padding: 16px 0; border-left: 0; }
     .facts p + p { border-top: 1px solid rgba(255,255,255,.22); }
-    .domaines { grid-template-columns: 1fr; }
-    .expertise { grid-template-columns: 1fr 1fr; }
-    .cards { grid-template-columns: 1fr; gap: 44px; }
-    .projets li { grid-template-columns: 1fr; gap: 4px; }
-    .follow { border-left: 0; padding-left: 0; }
+    .panel { grid-template-columns: 1fr; height: auto; }
+    .panel img { aspect-ratio: 3 / 2; height: auto; }
+    .flip img { order: 0; }
+    .nl-actions { justify-content: flex-start; }
+    .credit { text-align: left; }
   }
-  @media (min-width: 640px) and (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .expertise { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .highlights, .expertise { grid-template-columns: 1fr; } .hero-shade { background: linear-gradient(0deg, rgba(13, 26, 58, .92) 30%, rgba(13, 26, 58, .45) 100%); } }
 </style>

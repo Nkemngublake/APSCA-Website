@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import { render } from 'astro:content';
+import { events, formatDate, formatTime } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const { upcoming, past } = await events();
+  return [...upcoming, ...past].map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const isPast = (d.end ?? d.start).getTime() < Date.now();
+---
+<Base title={d.title} description={d.summary} image={d.image}>
+  <article>
+    <header class="head">
+      <div class="wrap narrow">
+        <p class="crumb"><a href="/evenements">Tous les événements</a></p>
+        <h1>{d.title}</h1>
+        <dl class="facts">
+          <div><dt>Date</dt><dd>{formatDate(d.start)}</dd></div>
+          <div><dt>Heure</dt><dd>{formatTime(d.start)}{d.end && ` à ${formatTime(d.end)}`} (heure du Cameroun, UTC+1)</dd></div>
+          <div><dt>Format</dt><dd>{d.format}{d.place && `, ${d.place}`}</dd></div>
+        </dl>
+        <p class="actions">
+          {!isPast && d.registration && <a class="btn btn--solid" href={d.registration} target="_blank" rel="noopener">S’inscrire</a>}
+          {!isPast && <a class="btn btn--line" href={`/evenements/${entry.id}.ics`}>Ajouter à mon agenda</a>}
+          {isPast && d.recording && <a class="btn btn--solid" href={d.recording} target="_blank" rel="noopener">Voir le replay</a>}
+        </p>
+      </div>
+      <div class="wrap cover"><Cover topic={d.topic} color={d.color} image={d.image} alt={d.imageAlt} size="lg" eager /></div>
+    </header>
+    <div class="wrap narrow">
+      <p class="standfirst">{d.summary}</p>
+      {d.speakers.length > 0 && (<><h2>Intervenants</h2><ul class="speakers">{d.speakers.map((s) => <li>{s}</li>)}</ul></>)}
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+</Base>
+<style>
+  .narrow { max-width: calc(760px + 2 * var(--gutter)); }
+  .head { padding-top: clamp(36px, 6vw, 72px); }
+  .crumb a { font-weight: 600; text-decoration: none; }
+  .crumb a::before { content: '‹ '; }
+  h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 40px; margin: 20px 0; }
+  dt { font-size: .85rem; color: var(--muted); }
+  dd { margin: 0; font-weight: 650; color: var(--ink); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+  .cover { max-width: calc(1000px + 2 * var(--gutter)); }
+  .standfirst { font-size: 1.25rem; color: var(--ink); margin: 36px 0 24px; }
+  .speakers { padding-left: 1.1em; }
+  .prose { margin-bottom: 72px; }
+  @media (max-width: 700px) { .facts { grid-template-columns: 1fr; } }
+</style>

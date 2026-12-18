@@ -15,7 +15,26 @@ const article = z.object({
   draft: z.boolean().default(false),
 });
 
+// Events and webinars. One Markdown file per event.
+const evenement = z.object({
+  title: z.string(),
+  start: z.coerce.date(),               // date and time, e.g. 2027-01-28T10:00:00+01:00 (heure du Cameroun)
+  end: z.coerce.date().optional(),
+  format: z.enum(['Webinaire', 'Présentiel', 'Hybride']),
+  place: z.string().optional(),         // city and venue for in-person events
+  summary: z.string(),
+  registration: z.string().url().optional(),  // registration link (Zoom, Google Form, Teams...)
+  recording: z.string().url().optional(),     // replay link after the event
+  speakers: z.array(z.string()).default([]),
+  topic: z.string().default('Webinaire'),
+  color: z.enum(['indigo', 'eau', 'rose', 'vert', 'ocre']).default('indigo'),
+  image: z.string().optional(),
+  imageAlt: z.string().optional(),
+  draft: z.boolean().default(false),
+});
+
 export const collections = {
+  evenements: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/evenements' }), schema: evenement }),
   actualites: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/actualites' }), schema: article }),
   conseils: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/conseils' }), schema: article }),
 };
