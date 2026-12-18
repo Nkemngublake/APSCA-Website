@@ -1,0 +1,48 @@
+# Site web d’APSCA
+
+Site d’APSCA, Action pour la Promotion de la Santé au Cameroun. Construit avec [Astro](https://astro.build) : un site statique, rapide sur mobile, sans base de données.
+
+## Publier un article
+
+Les articles sont des fichiers texte (Markdown), un par article :
+
+- Actualités (activités d’APSCA) : `src/content/actualites/`
+- Conseils santé : `src/content/conseils/`
+
+Pour ajouter un article, copiez un fichier existant, renommez-le (le nom du fichier devient l’adresse de la page) et modifiez l’en-tête :
+
+```
+---
+title: "Titre de l’article"
+date: 2026-12-18
+summary: "Une ou deux phrases qui résument l’article."
+topic: "Choléra"          # mot affiché sur la vignette quand il n’y a pas de photo
+color: eau                # indigo, eau, rose, vert ou ocre
+image: /images/actualites/mon-image.webp   # facultatif
+imageAlt: "Description de la photo"         # obligatoire si image
+place: "Garoua, région du Nord"             # facultatif
+draft: true               # true = non publié
+---
+```
+
+Puis écrivez le texte en dessous. Les photos vont dans `public/images/actualites/` (format WebP, environ 1600 px de large, moins de 300 Ko).
+
+Règles : aucun chiffre sans source, accord écrit des personnes photographiées, visages des mineurs floutés sauf accord des parents.
+
+## Autres contenus
+
+- Coordonnées, réseaux sociaux, objectifs et projets : `src/data/site.ts`
+- Pages : `src/pages/`
+- Couleurs et typographie : `src/styles/global.css`
+
+## Travailler en local
+
+```
+npm install
+npm run dev      # aperçu sur http://localhost:4321
+npm run build    # site final dans dist/
+```
+
+## Mise en ligne
+
+Hébergé sur Vercel, relié à ce dépôt GitHub. Chaque branche reçoit un lien d’aperçu. Le site public change seulement quand une modification arrive sur la branche `main`.

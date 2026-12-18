@@ -1,0 +1,74 @@
+---
+import Base from './Base.astro';
+import Cover from '../components/Cover.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Social from '../components/Social.astro';
+import { formatDate, kindPath, kindLabel, type Kind } from '../lib/content';
+interface Props { kind: Kind; entry: any; related: any[]; }
+const { kind, entry, related } = Astro.props;
+const d = entry.data;
+const backLabel = kind === 'actualites' ? 'Toutes les actualités' : 'Tous les conseils santé';
+const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
+---
+<Base title={d.title} description={d.summary} image={d.image ?? '/og-image.jpg'} type="article">
+  <article>
+    <header class="art-head">
+      <div class="wrap narrow">
+        <p class="crumb"><a href={kindPath[kind]}>{backLabel}</a></p>
+        <h1>{d.title}</h1>
+        <p class="meta">
+          <span>{kindLabel[kind]}</span>
+          <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+          {d.place && <span>{d.place}</span>}
+        </p>
+      </div>
+      <div class="wrap cover-wrap">
+        <Cover topic={d.topic} color={d.color} image={d.image} alt={d.imageAlt} size="lg" eager />
+      </div>
+    </header>
+    <div class="wrap narrow">
+      <p class="standfirst">{d.summary}</p>
+      <div class="prose"><slot /></div>
+      <aside class="share">
+        <p>Partager cet article</p>
+        <ul>
+          <li><a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href={`https://wa.me/?text=${encodeURIComponent(d.title + ' ' + shareUrl)}`} target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+        <p class="follow">Suivez APSCA</p>
+        <Social />
+      </aside>
+    </div>
+  </article>
+  {related.length > 0 && (
+    <section class="section section--mist">
+      <div class="wrap">
+        <h2>À lire aussi</h2>
+        <div class="cards">
+          {related.map((r) => <ArticleCard href={`${kindPath[kind]}/${r.id}`} data={r.data} />)}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .narrow { max-width: calc(760px + 2 * var(--gutter)); }
+  .art-head { padding-top: clamp(36px, 6vw, 72px); }
+  .crumb { margin-bottom: 20px; }
+  .crumb a { font-weight: 600; text-decoration: none; }
+  .crumb a::before { content: '‹ '; }
+  .art-head h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); max-width: 22ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .95rem; margin-bottom: 32px; }
+  .meta span:first-child { color: var(--indigo); font-weight: 650; }
+  .cover-wrap { max-width: calc(1000px + 2 * var(--gutter)); }
+  .standfirst { font-size: 1.3rem; line-height: 1.5; color: var(--ink); font-weight: 500; margin: 40px 0 28px; }
+  .prose { font-size: 1.1rem; line-height: 1.7; }
+  .share { border-top: 1px solid var(--line); margin: 48px 0 72px; padding-top: 24px; }
+  .share p { font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .share ul { list-style: none; padding: 0; margin: 0 0 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .share ul a { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-weight: 600; }
+  .share ul a:hover { border-color: var(--indigo); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 28px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+</style>

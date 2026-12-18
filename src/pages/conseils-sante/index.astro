@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import Social from '../../components/Social.astro';
+import { published } from '../../lib/content';
+const items = await published('conseils');
+---
+<Base title="Conseils santé" description="Des gestes simples pour protéger votre santé et celle de votre famille, expliqués par APSCA.">
+  <PageHead title="Conseils santé" intro="Des gestes simples pour vous protéger, vous et votre famille. Ces conseils ne remplacent pas une consultation : en cas de doute, allez au centre de santé.">
+    <div class="follow"><span>Suivez-nous aussi sur</span><Social /></div>
+  </PageHead>
+  <section class="section"><div class="wrap list">
+    {items.map((a, i) => <ArticleCard href={`/conseils-sante/${a.id}`} data={a.data} headingLevel="h2" />)}
+  </div></section>
+</Base>
+<style>
+  .follow { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; color: var(--muted); }
+  .list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 36px; }
+  @media (max-width: 900px) { .list { grid-template-columns: 1fr; } }
+  @media (min-width: 640px) and (max-width: 900px) { .list { grid-template-columns: repeat(2, 1fr); } }
+</style>

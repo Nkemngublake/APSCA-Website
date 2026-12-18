@@ -1,0 +1,64 @@
+---
+import { nav } from '../data/site';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="brand" aria-label="APSCA, page d'accueil">
+      <img src="/logo-mark.png" alt="" width="44" height="44" />
+      <span class="brand-text"><strong>APSCA</strong><small>Action pour la Promotion de la Santé au Cameroun</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Navigation principale">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a href="/contact" class="btn btn--solid menu-cta" aria-current={path === '/contact' ? 'page' : undefined}>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  const menu = document.getElementById('menu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu?.classList.toggle('open', !open);
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 44px; height: 44px; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .brand-text strong { font-size: 1.35rem; font-variation-settings: 'wdth' 125; font-weight: 800; letter-spacing: .02em; color: var(--indigo); }
+  .brand-text small { font-size: .72rem; color: var(--muted); max-width: 190px; }
+  .menu { display: flex; align-items: center; gap: 28px; }
+  .menu ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 24px; }
+  .menu ul a { color: var(--text); text-decoration: none; font-weight: 560; padding: 6px 0; border-bottom: 2px solid transparent; }
+  .menu ul a:hover { color: var(--indigo); }
+  .menu ul a[aria-current='page'] { color: var(--indigo); border-color: var(--sky); }
+  .menu-cta { padding: 11px 18px; }
+  .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font: inherit; font-weight: 600; color: var(--ink); align-items: center; gap: 10px; cursor: pointer; }
+  .menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 18px; height: 2px; background: currentColor; position: relative; }
+  .menu-icon::before, .menu-icon::after { content: ''; position: absolute; left: 0; }
+  .menu-icon::before { top: -6px; } .menu-icon::after { top: 6px; }
+
+  @media (max-width: 1020px) {
+    .brand-text small { display: none; }
+    .menu-btn { display: inline-flex; }
+    .menu { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); padding: 12px var(--gutter) 24px; flex-direction: column; align-items: stretch; gap: 12px; }
+    .menu.open { display: flex; }
+    .menu ul { flex-direction: column; gap: 0; }
+    .menu ul a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+    .menu ul a[aria-current='page'] { border-color: var(--line); }
+    .menu-cta { justify-content: center; }
+  }
+</style>

@@ -1,0 +1,95 @@
+@import '@fontsource-variable/archivo/wdth.css';
+
+/* APSCA design tokens. Blues come from the APSCA logo. */
+:root {
+  --ink: #0d1a3a;
+  --indigo: #1d3f94;
+  --sky: #3aa6e8;
+  --mist: #eef3f9;
+  --line: #d3dcea;
+  --text: #26324a;
+  --muted: #57637a;
+  --gold: #f2b632;
+  --white: #ffffff;
+
+  /* Cover colours, shared with the social media image cards */
+  --c-indigo: #1d3f94;
+  --c-eau: #0b3a6b;
+  --c-rose: #7a1e48;
+  --c-vert: #1e4d2b;
+  --c-ocre: #8a4b14;
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --wide: 118;   /* width axis for headings */
+  --max: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--white);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--indigo); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font);
+  font-variation-settings: 'wdth' var(--wide);
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -0.025em; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 760; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: clamp(56px, 8vw, 104px) 0; }
+.section--mist { background: var(--mist); }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; flex-wrap: wrap; }
+.section-head h2 { margin: 0; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 62ch; }
+.prose { max-width: 68ch; }
+.prose h2 { font-size: 1.6rem; margin-top: 1.6em; }
+.prose h3 { margin-top: 1.4em; }
+.prose ul { padding-left: 1.2em; }
+.prose li { margin-bottom: 0.4em; }
+.prose li::marker { color: var(--sky); }
+.prose blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 4px solid var(--sky); color: var(--ink); font-weight: 500; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 22px; border-radius: 6px;
+  font-weight: 650; text-decoration: none; line-height: 1;
+  border: 2px solid var(--indigo);
+  transition: background-color .15s, color .15s;
+}
+.btn--solid { background: var(--indigo); color: var(--white); }
+.btn--solid:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.btn--line { color: var(--indigo); background: transparent; }
+.btn--line:hover { background: var(--indigo); color: var(--white); }
+.btn--light { border-color: var(--white); color: var(--white); }
+.btn--light:hover { background: var(--white); color: var(--indigo); }
+.text-link { font-weight: 650; text-decoration: none; border-bottom: 2px solid var(--sky); padding-bottom: 2px; color: var(--indigo); }
+.text-link:hover { border-color: var(--indigo); }
+
+/* Accessibility */
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 6px; }
+.skip-link:focus { top: 12px; color: #fff; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

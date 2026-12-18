@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site';
+---
+<Base title="Confidentialité">
+  <PageHead title="Politique de confidentialité" />
+  <section class="section"><div class="wrap prose">
+    <p>APSCA respecte vos données personnelles, conformément à la loi n° 2024/017 du 23 décembre 2024 relative à la protection des données à caractère personnel au Cameroun.</p>
+    <h2>Ce que nous collectons</h2>
+    <p>Ce site ne comporte ni formulaire, ni compte utilisateur, ni outil de publicité. Nous ne recevons vos données que si vous nous écrivez par email : votre nom, votre adresse email, et ce que vous choisissez d’envoyer (par exemple un CV).</p>
+    <h2>Pourquoi et combien de temps</h2>
+    <p>Nous utilisons ces informations uniquement pour vous répondre ou, pour une candidature, pour l’examiner. Une candidature non retenue est supprimée au plus tard deux ans après sa réception.</p>
+    <h2>Qui y a accès</h2>
+    <p>Seules les personnes d’APSCA chargées de répondre ou du recrutement. Nous ne vendons ni ne transmettons vos données à des tiers.</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <h2>Liens externes</h2>
+    <p>Les boutons Facebook, LinkedIn et WhatsApp sont de simples liens. Ces services n’enregistrent rien tant que vous ne cliquez pas dessus ; ensuite, leurs propres règles s’appliquent.</p>
+  </div></section>
+</Base>

@@ -1,0 +1,44 @@
+---
+import { site, nav } from '../data/site';
+import Social from './Social.astro';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="about">
+      <p class="sign">{site.tagline}.</p>
+      <p>{site.fullName}. ONG apolitique, laïque et à but non lucratif. Siège à {site.city}.</p>
+    </div>
+    <nav aria-label="Pied de page">
+      <h2>Le site</h2>
+      <ul>
+        {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Nous écrire</h2>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <h2>Nous suivre</h2>
+      <Social light />
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} APSCA</p>
+    <p><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--ink); color: #c4d0e4; padding: 72px 0 28px; margin-top: 0; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; }
+  .sign { font-variation-settings: 'wdth' var(--wide); font-weight: 760; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.15; color: #fff; max-width: 16ch; }
+  h2 { color: #fff; font-size: .95rem; font-weight: 700; margin: 0 0 12px; font-variation-settings: 'wdth' 100; }
+  ul { list-style: none; padding: 0; margin: 0 0 24px; }
+  li { margin-bottom: 8px; }
+  a { color: #cfe3f6; text-decoration: none; }
+  a:hover { color: #fff; text-decoration: underline; }
+  .legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #26365c; margin-top: 40px; padding-top: 20px; font-size: .9rem; }
+  .legal p { margin: 0; display: flex; gap: 20px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; gap: 32px; } }
+</style>

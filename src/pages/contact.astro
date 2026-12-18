@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Social from '../components/Social.astro';
+import { site } from '../data/site';
+---
+<Base title="Contact" description="Contacter APSCA, Action pour la Promotion de la Santé au Cameroun.">
+  <PageHead title="Contact" intro="Une question, un projet de partenariat, une demande des médias : écrivez-nous." />
+  <section class="section">
+    <div class="wrap grid">
+      <div class="block">
+        <h2>Email</h2>
+        <p><a class="big" href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="muted">Nous répondons en français ou en anglais.</p>
+      </div>
+      <div class="block">
+        <h2>Réseaux sociaux</h2>
+        <Social size={26} />
+        <p class="muted">Nos actualités et conseils santé y sont publiés chaque semaine.</p>
+      </div>
+      <div class="block">
+        <h2>Siège</h2>
+        <p>{site.city}</p>
+        <p class="muted">Antenne régionale dans le Nord.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="health">Besoin de soins ? APSCA ne donne pas de consultations en ligne. En cas de signe inquiétant, allez au centre de santé le plus proche sans attendre.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .block { border-top: 4px solid var(--indigo); padding-top: 18px; }
+  .block h2 { font-size: 1.25rem; }
+  .big { font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 650; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); }
+  .health { margin-top: 56px; padding: 20px 24px; background: var(--mist); border-left: 4px solid var(--gold); max-width: 70ch; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

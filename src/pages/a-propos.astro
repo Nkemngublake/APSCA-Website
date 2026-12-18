@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { domaines } from '../data/site';
+---
+<Base title="À propos" description="Qui est APSCA, Action pour la Promotion de la Santé au Cameroun : mission, valeurs et domaines d’action.">
+  <PageHead title="Une ONG camerounaise au service de la santé des communautés" />
+  <section class="section">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>Notre mission</h2>
+        <p><strong>APSCA</strong> (Action pour la Promotion de la Santé au Cameroun) est une organisation non gouvernementale apolitique, laïque et à but non lucratif. Son siège est à Yaoundé, et elle dispose d’une antenne régionale dans le Nord.</p>
+        <p>Notre mission est d’appuyer les politiques de santé publique du Gouvernement camerounais. Nous travaillons à améliorer durablement la santé des populations et le bien-être des communautés, avec des interventions ciblées et fondées sur des données probantes.</p>
+        <h2>Notre manière de travailler</h2>
+        <ul>
+          <li><strong>Au plus près des communautés.</strong> Nous parlons avec les familles, les leaders communautaires et les jeunes, dans leurs langues et dans le respect de leur culture.</li>
+          <li><strong>Avec les autorités sanitaires.</strong> Nos actions s’inscrivent dans les priorités du Ministère de la Santé Publique et des délégations régionales.</li>
+          <li><strong>Sur des informations fiables.</strong> Nos messages suivent les recommandations de l’OMS et du Ministère de la Santé Publique. Nous ne publions aucun chiffre sans source.</li>
+          <li><strong>Dans le respect des personnes.</strong> Aucune photo d’une personne sans son accord, aucun visage d’enfant sans l’accord de ses parents.</li>
+        </ul>
+      </div>
+      <figure class="photo">
+        <img src="/images/project-asc-training.webp" alt="Session de formation d’agents de santé communautaires animée par APSCA" width="900" height="900" loading="lazy" />
+        <figcaption>Formation d’agents de santé communautaires.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section section--mist">
+    <div class="wrap">
+      <h2>Nos objectifs stratégiques</h2>
+      <ul class="obj">
+        {domaines.map((d) => <li><h3>{d.title}</h3><p>{d.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: start; }
+  .prose h2:first-child { margin-top: 0; }
+  .photo { margin: 0; position: sticky; top: 100px; }
+  .photo img { border-radius: 4px; aspect-ratio: 4/5; object-fit: cover; width: 100%; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 10px; }
+  .obj { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 56px; }
+  .obj li { border-top: 1px solid var(--line); padding: 22px 0 8px; }
+  .obj p { color: var(--muted); }
+  @media (max-width: 900px) { .two, .obj { grid-template-columns: 1fr; } .photo { position: static; } }
+</style>

@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { projets } from '../data/site';
+---
+<Base title="Projets" description="Les projets de santé publique conduits par APSCA au Cameroun.">
+  <PageHead title="Nos projets" intro="Quelques interventions conduites par APSCA avec ses partenaires." />
+  <section class="section">
+    <div class="wrap">
+      {projets.map((p) => (
+        <article class="projet">
+          <div class="info">
+            <p class="meta"><span>{p.domain}</span><span>{p.period}</span></p>
+            <h2>{p.title}</h2>
+            <p>{p.text}</p>
+          </div>
+          {p.image ? <img src={p.image} alt={p.imageAlt} loading="lazy" width="900" height="600" /> : <div class="no-img" aria-hidden="true"></div>}
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .projet { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; padding: 40px 0; border-top: 1px solid var(--line); align-items: center; }
+  .projet:first-child { border-top: 2px solid var(--ink); }
+  .projet h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+  .projet p { color: var(--muted); max-width: 60ch; }
+  .meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: .92rem; }
+  .meta span:first-child { color: var(--indigo); font-weight: 650; }
+  .projet img { border-radius: 4px; aspect-ratio: 3/2; object-fit: cover; width: 100%; }
+  .no-img { display: none; }
+  @media (max-width: 860px) { .projet { grid-template-columns: 1fr; gap: 20px; } }
+</style>
