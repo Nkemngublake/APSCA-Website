@@ -26,9 +26,8 @@ import { site, services } from '../data/site';
           </select>
         </label>
         <label>Votre besoin<textarea name="message" rows="6" required placeholder="Contexte, zone géographique, calendrier, budget indicatif si vous le connaissez"></textarea></label>
-        <p class="hint">En cliquant sur le bouton, votre application email s’ouvre avec le message prêt à envoyer à {site.email}. Aucune donnée n’est enregistrée sur ce site.</p>
         <p class="error" role="alert" hidden>Merci de remplir votre nom, votre email, le type de demande et votre besoin.</p>
-        <button class="btn btn--solid" type="submit">Préparer mon email</button>
+        <button class="btn btn--solid" type="submit">Envoyer ma demande</button>
       </form>
       <aside class="side">
         <h2>Écrire directement</h2>
@@ -67,7 +66,6 @@ import { site, services } from '../data/site';
   label { display: grid; gap: 6px; font-weight: 600; color: var(--ink); }
   input, select, textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #b9c6da; border-radius: 6px; background: #fff; color: var(--text); }
   input:focus, select:focus, textarea:focus { border-color: var(--indigo); }
-  .hint { color: var(--muted); font-size: .92rem; margin: 0; }
   .error { color: #a1182e; font-weight: 600; margin: 0; }
   .form .btn { justify-self: start; cursor: pointer; font: inherit; font-weight: 650; }
   .side { border-top: 4px solid var(--indigo); padding-top: 16px; }

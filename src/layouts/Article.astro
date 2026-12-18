@@ -37,7 +37,6 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
               <li><a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="800" height="600" /></a></li>
             ))}
           </ul>
-          <p class="photo-note">Photos APSCA, retouchées (lumière et couleurs) sans modifier leur contenu. Les visages des mineurs sont floutés. Cliquez sur une photo pour l’agrandir.</p>
         </section>
       )}
       <aside class="share">
@@ -80,7 +79,6 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
   .gallery ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: right bottom; border-radius: 4px; }
   .gallery a:hover img { opacity: .9; }
-  .photo-note { color: var(--muted); font-size: .9rem; margin-top: 10px; }
   .share { border-top: 1px solid var(--line); margin: 48px 0 72px; padding-top: 24px; }
   .share p { font-weight: 700; color: var(--ink); margin-bottom: 10px; }
   .share ul { list-style: none; padding: 0; margin: 0 0 28px; display: flex; gap: 12px; flex-wrap: wrap; }

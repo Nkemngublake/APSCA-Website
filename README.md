@@ -40,6 +40,12 @@ python3 tools/brand_photos.py public/images/actualites --prefix nom-de-l-activit
 
 Copiez `src/content/evenements/_modele-webinaire.md`, renommez-le (par exemple `2027-01-webinaire-donnees-vih.md`), remplissez la date et l’heure (heure du Cameroun, `+01:00`), le lien d’inscription, et mettez `draft: false`. L’événement apparaît sur l’accueil et sur /evenements, avec un bouton « Ajouter à mon agenda ». Après l’événement, ajoutez `recording:` avec le lien du replay.
 
+## Ce qui ne doit jamais apparaître sur le site
+
+Aucune note de production ou remarque interne ne doit être visible : retouche ou floutage des photos, images générées, mentions « aperçu », « brouillon », « à compléter », etc. Ces informations restent dans les fichiers de travail.
+
+`npm run build` vérifie automatiquement toutes les pages après la construction et bloque la mise en ligne si un de ces mots apparaît (liste dans `tools/check_text.mjs`). Les noms des fichiers d’images doivent aussi rester neutres (par exemple `tuberculose.webp`, pas `tuberculose-ia.webp`).
+
 ## Autres contenus
 
 - Coordonnées, réseaux sociaux, objectifs et projets : `src/data/site.ts`

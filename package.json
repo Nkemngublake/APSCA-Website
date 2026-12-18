@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "astro build && node tools/check_text.mjs",
+    "preview": "astro preview",
+    "check": "node tools/check_text.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
