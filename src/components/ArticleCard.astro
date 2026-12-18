@@ -7,9 +7,9 @@ const H = headingLevel;
 ---
 <article class="card">
   <a href={href} class="card-link">
-    <Cover topic={data.topic} color={data.color} image={data.image} alt={data.imageAlt} />
+    <div class="media"><Cover topic={data.topic} color={data.color} image={data.image} alt={data.imageAlt} vt={href.split('/').filter(Boolean).pop()} /></div>
     <p class="meta"><time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>{data.place && <span>{data.place}</span>}</p>
-    <H class="card-title">{data.title}</H>
+    <H class="card-title"><span>{data.title}</span></H>
     <p class="summary">{data.summary}</p>
   </a>
 </article>
@@ -17,7 +17,8 @@ const H = headingLevel;
   .card-link { display: block; text-decoration: none; color: inherit; }
   .meta { display: flex; gap: 14px; font-size: .88rem; color: var(--muted); margin: 16px 0 6px; }
   .meta span::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); margin-right: 8px; vertical-align: middle; }
-  .card-title { font-size: 1.3rem; margin-bottom: 8px; font-variation-settings: 'wdth' 108; }
-  .card-link:hover .card-title { color: var(--indigo); text-decoration: underline; text-decoration-color: var(--sky); text-underline-offset: 4px; }
+  .card-title { font-size: 1.3rem; margin-bottom: 8px; font-family: var(--display); }
+  .card-title span { background: linear-gradient(var(--sky), var(--sky)) left 100% / 0 2px no-repeat; transition: background-size .5s var(--ease-out), color .3s; padding-bottom: 2px; }
+  .card-link:hover .card-title span { background-size: 100% 2px; color: var(--indigo); }
   .summary { color: var(--muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 </style>

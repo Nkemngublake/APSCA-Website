@@ -1,25 +1,26 @@
 ---
 // Article cover: the real photo when there is one, otherwise a typographic card
 // in the same colours as APSCA's social media image cards.
-interface Props { topic: string; color?: string; image?: string; alt?: string; size?: 'sm' | 'lg'; eager?: boolean; }
-const { topic, color = 'indigo', image, alt = '', size = 'sm', eager = false } = Astro.props;
+interface Props { topic: string; color?: string; image?: string; alt?: string; size?: 'sm' | 'lg'; eager?: boolean; vt?: string; }
+const { topic, color = 'indigo', image, alt = '', size = 'sm', eager = false, vt } = Astro.props;
+const vtStyle = vt ? `view-transition-name: c-${vt.replace(/[^a-zA-Z0-9-]/g, '')}` : undefined;
 ---
 {image ? (
-  <img class:list={['cover', size]} src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1200" height="750" />
+  <img class:list={['cover', size]} style={vtStyle} src={image} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1200" height="750" />
 ) : (
-  <div class:list={['cover', 'type-cover', size]} style={`--c: var(--c-${color})`} aria-hidden="true">
+  <div class:list={['cover', 'type-cover', size]} style={`--c: var(--c-${color});${vtStyle ? vtStyle : ''}`} aria-hidden="true">
     <span class="word">{topic}</span>
     <img src="/logo-mark.png" alt="" width="40" height="40" loading="lazy" />
   </div>
 )}
 <style>
-  .cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: right bottom; border-radius: 4px; background: var(--mist); }
+  .cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: right bottom; border-radius: 6px; background: var(--mist); }
   .type-cover { position: relative; background: var(--c); overflow: hidden; display: flex; align-items: flex-end; padding: 18px 20px; }
   .type-cover::before {
     content: ''; position: absolute; inset: 0;
     background: repeating-linear-gradient(-35deg, rgba(255,255,255,.06) 0 2px, transparent 2px 22px);
   }
-  .word { position: relative; color: #fff; font-variation-settings: 'wdth' 125; font-weight: 800; line-height: .95; font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -.02em; overflow-wrap: anywhere; }
+  .word { position: relative; color: #fff; font-family: var(--display); font-weight: 720; line-height: .95; font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -.02em; overflow-wrap: anywhere; }
   .type-cover.lg { aspect-ratio: 21 / 8; }
   .lg .word { font-size: clamp(2.6rem, 7vw, 5.5rem); }
   .type-cover img { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: #fff; padding: 3px; }

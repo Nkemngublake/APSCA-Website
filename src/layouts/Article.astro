@@ -11,6 +11,7 @@ const backLabel = kind === 'actualites' ? 'Toutes les actualités' : 'Tous les c
 const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 <Base title={d.title} description={d.summary} image={d.image ?? '/og-image.jpg'} type="article">
+  <div class="progress" aria-hidden="true"></div>
   <article>
     <header class="art-head">
       <div class="wrap narrow">
@@ -23,7 +24,7 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
         </p>
       </div>
       <div class="wrap cover-wrap">
-        <Cover topic={d.topic} color={d.color} image={d.image} alt={d.imageAlt} size="lg" eager />
+        <Cover topic={d.topic} color={d.color} image={d.image} alt={d.imageAlt} size="lg" eager vt={entry.id} />
       </div>
     </header>
     <div class="wrap narrow">
@@ -31,10 +32,13 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
       <div class="prose"><slot /></div>
       {d.gallery.length > 0 && (
         <section class="gallery" aria-labelledby="photos">
-          <h2 id="photos">En images</h2>
-          <ul>
-            {d.gallery.map((g: any) => (
-              <li><a href={g.src} target="_blank" rel="noopener"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="800" height="600" /></a></li>
+          <div class="gal-head">
+            <h2 id="photos">En images</h2>
+            <p>{d.gallery.length} photos</p>
+          </div>
+          <ul class:list={['gal-grid', `n${Math.min(d.gallery.length, 6)}`]}>
+            {d.gallery.map((g: any, i: number) => (
+              <li><a href={g.src} class="media" data-index={i} aria-label={`Agrandir la photo ${i + 1} sur ${d.gallery.length}`}><img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="800" height="600" /></a></li>
             ))}
           </ul>
         </section>
@@ -61,7 +65,89 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
       </div>
     </section>
   )}
+  {d.gallery.length > 0 && (
+    <dialog class="lb" aria-label="Galerie photo">
+      <div class="lb-bar">
+        <p class="lb-count"><span class="lb-i">1</span> / {d.gallery.length}</p>
+        <button class="lb-close" type="button" aria-label="Fermer la galerie"><span aria-hidden="true"></span></button>
+      </div>
+      <div class="lb-track" tabindex="-1">
+        {d.gallery.map((g: any) => (
+          <figure class="lb-slide"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" /><figcaption>{g.alt}</figcaption></figure>
+        ))}
+      </div>
+      <button class="lb-nav lb-prev" type="button" aria-label="Photo précédente"><span aria-hidden="true"></span></button>
+      <button class="lb-nav lb-next" type="button" aria-label="Photo suivante"><span aria-hidden="true"></span></button>
+      <div class="lb-thumbs">
+        {d.gallery.map((g: any, i: number) => (
+          <button type="button" data-index={i} aria-label={`Photo ${i + 1}`}><img src={g.src} alt="" loading="lazy" /></button>
+        ))}
+      </div>
+    </dialog>
+  )}
 </Base>
+<script>
+  const bar = document.querySelector<HTMLElement>('.progress');
+  const art = document.querySelector('article');
+  if (bar && art) {
+    const upd = () => {
+      const r = art.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      bar.style.setProperty('--p', String(p));
+    };
+    upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+  }
+
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lb');
+  if (dlg) {
+    const track = dlg.querySelector<HTMLElement>('.lb-track')!;
+    const slides = [...dlg.querySelectorAll<HTMLElement>('.lb-slide')];
+    const thumbs = [...dlg.querySelectorAll<HTMLButtonElement>('.lb-thumbs button')];
+    const counter = dlg.querySelector('.lb-i')!;
+    const prev = dlg.querySelector<HTMLButtonElement>('.lb-prev')!;
+    const next = dlg.querySelector<HTMLButtonElement>('.lb-next')!;
+    let cur = 0;
+    const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') as ScrollBehavior;
+    const setCur = (i: number) => {
+      cur = i;
+      counter.textContent = String(i + 1);
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+      thumbs.forEach((t, k) => t.toggleAttribute('aria-current', k === i));
+      thumbs[i]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: smooth() });
+      slides.forEach((sl, k) => sl.classList.toggle('on', k === i));
+    };
+    const go = (i: number, behavior: ScrollBehavior = smooth()) => {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[i].offsetLeft, behavior });
+      setCur(i);
+    };
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting && e.intersectionRatio > 0.6) setCur(slides.indexOf(e.target as HTMLElement)); });
+    }, { root: track, threshold: [0.6] });
+    slides.forEach((sl) => io.observe(sl));
+
+    document.querySelectorAll<HTMLAnchorElement>('.gal-grid a[data-index]').forEach((a) => {
+      a.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        dlg.showModal();
+        document.documentElement.classList.add('lb-open');
+        requestAnimationFrame(() => go(Number(a.dataset.index), 'auto'));
+      });
+    });
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    thumbs.forEach((t) => t.addEventListener('click', () => go(Number(t.dataset.index))));
+    dlg.querySelector('.lb-close')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('close', () => document.documentElement.classList.remove('lb-open'));
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    // Clicking the dark area around a photo closes the gallery
+    track.addEventListener('click', (e) => { if ((e.target as HTMLElement).classList.contains('lb-slide')) dlg.close(); });
+    addEventListener('resize', () => { if (dlg.open) go(cur, 'auto'); });
+  }
+</script>
 <style>
   .narrow { max-width: calc(760px + 2 * var(--gutter)); }
   .art-head { padding-top: clamp(36px, 6vw, 72px); }
@@ -74,11 +160,53 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
   .cover-wrap { max-width: calc(1000px + 2 * var(--gutter)); }
   .standfirst { font-size: 1.3rem; line-height: 1.5; color: var(--ink); font-weight: 500; margin: 40px 0 28px; }
   .prose { font-size: 1.1rem; line-height: 1.7; }
-  .gallery { margin-top: 48px; }
-  .gallery h2 { font-size: 1.5rem; }
-  .gallery ul { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: right bottom; border-radius: 4px; }
-  .gallery a:hover img { opacity: .9; }
+  .gallery { margin-top: 56px; }
+  .gal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line); padding-top: 22px; }
+  .gal-head h2 { font-size: 1.7rem; margin: 0; }
+  .gal-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .gal-grid { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .gal-grid li { grid-column: span 2; }
+  .gal-grid li:first-child { grid-column: span 4; grid-row: span 2; }
+  .gal-grid.n1 li:first-child { grid-column: 1 / -1; }
+  .gal-grid.n2 li { grid-column: span 3; grid-row: auto; }
+  .gal-grid a { display: block; height: 100%; cursor: zoom-in; position: relative; }
+  .gal-grid img { width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: right bottom; }
+  .gal-grid li:first-child img { aspect-ratio: auto; min-height: 100%; }
+  .gal-grid a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(13, 26, 58, .35), transparent 50%); opacity: 0; transition: opacity .4s var(--ease); }
+  .gal-grid a:hover::after { opacity: 1; }
+  @media (max-width: 640px) { .gal-grid { grid-template-columns: repeat(2, 1fr); } .gal-grid li, .gal-grid.n2 li { grid-column: span 1; } .gal-grid li:first-child { grid-column: 1 / -1; grid-row: auto; } .gal-grid li:first-child img { aspect-ratio: 4/3; } }
+
+  /* Full screen gallery */
+  :global(html.lb-open) { overflow: hidden; }
+  .lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(6, 12, 28, .96); color: #fff; overflow: hidden; }
+  .lb[open] { display: grid; grid-template-rows: auto 1fr auto; animation: lb-in .45s var(--ease-out); }
+  .lb::backdrop { background: transparent; }
+  @keyframes lb-in { from { opacity: 0; transform: scale(.98); } }
+  .lb-bar { display: flex; justify-content: space-between; align-items: center; padding: 14px clamp(16px, 3vw, 32px); }
+  .lb-count { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  .lb-close { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .06); cursor: pointer; position: relative; transition: background .3s, transform .4s var(--ease-out); }
+  .lb-close:hover { background: rgba(255, 255, 255, .16); transform: rotate(90deg); }
+  .lb-close span::before, .lb-close span::after { content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; background: #fff; transform: translate(-50%, -50%) rotate(45deg); }
+  .lb-close span::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .lb-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; min-height: 0; outline: none; }
+  .lb-track::-webkit-scrollbar { display: none; }
+  .lb-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 clamp(12px, 8vw, 110px); min-height: 0; }
+  .lb-slide img { max-width: 100%; max-height: calc(100dvh - 230px); width: auto; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8); transform: scale(.94); opacity: .4; transition: transform .6s var(--ease-out), opacity .6s var(--ease-out); }
+  .lb-slide.on img { transform: none; opacity: 1; }
+  .lb-slide figcaption { max-width: 70ch; text-align: center; color: #c9d5ea; font-size: .98rem; line-height: 1.45; opacity: 0; transform: translateY(8px); transition: opacity .5s .15s, transform .5s .15s var(--ease-out); }
+  .lb-slide.on figcaption { opacity: 1; transform: none; }
+  .lb-nav { position: absolute; top: 50%; translate: 0 -50%; width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; transition: background .3s, transform .35s var(--ease-out), opacity .3s; }
+  .lb-nav:hover:not(:disabled) { background: rgba(255, 255, 255, .2); transform: scale(1.06); }
+  .lb-nav:disabled { opacity: 0; pointer-events: none; }
+  .lb-nav span { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; border-top: 2px solid #fff; border-right: 2px solid #fff; }
+  .lb-prev { left: clamp(10px, 2vw, 28px); } .lb-prev span { transform: translate(-30%, -50%) rotate(-135deg); }
+  .lb-next { right: clamp(10px, 2vw, 28px); } .lb-next span { transform: translate(-70%, -50%) rotate(45deg); }
+  .lb-thumbs { display: flex; gap: 8px; justify-content: safe center; overflow-x: auto; padding: 14px clamp(16px, 3vw, 32px) 20px; scrollbar-width: none; }
+  .lb-thumbs button { flex: 0 0 auto; width: 74px; height: 54px; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: none; cursor: pointer; opacity: .45; transition: opacity .3s, border-color .3s, transform .3s var(--ease-out); }
+  .lb-thumbs button:hover { opacity: .85; }
+  .lb-thumbs button[aria-current] { opacity: 1; border-color: var(--sky); transform: translateY(-2px); }
+  .lb-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 640px) { .lb-nav { display: none; } .lb-slide { padding: 0 10px; } .lb-slide img { max-height: calc(100dvh - 210px); } .lb-thumbs button { width: 58px; height: 44px; } }
   .share { border-top: 1px solid var(--line); margin: 48px 0 72px; padding-top: 24px; }
   .share p { font-weight: 700; color: var(--ink); margin-bottom: 10px; }
   .share ul { list-style: none; padding: 0; margin: 0 0 28px; display: flex; gap: 12px; flex-wrap: wrap; }

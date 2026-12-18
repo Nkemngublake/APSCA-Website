@@ -1,4 +1,5 @@
-@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/instrument-sans/index.css';
 
 /* APSCA design tokens. Blues come from the APSCA logo. */
 :root {
@@ -19,8 +20,10 @@
   --c-vert: #1e4d2b;
   --c-ocre: #8a4b14;
 
-  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
-  --wide: 118;   /* width axis for headings */
+  --font: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
   --max: 1200px;
   --gutter: clamp(20px, 4vw, 48px);
 }
@@ -34,22 +37,28 @@ body {
   line-height: 1.6;
   color: var(--text);
   background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'ss01', 'cv11';
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--indigo); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
 
 h1, h2, h3, h4 {
-  font-family: var(--font);
-  font-variation-settings: 'wdth' var(--wide);
+  font-family: var(--display);
+  font-optical-sizing: auto;
   color: var(--ink);
-  line-height: 1.1;
+  line-height: 1.04;
   margin: 0 0 0.5em;
   letter-spacing: -0.01em;
+  text-wrap: balance;
 }
-h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -0.025em; }
-h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 760; }
-h3 { font-size: 1.25rem; font-weight: 700; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.9rem); font-weight: 700; letter-spacing: -0.022em; line-height: 1; }
+h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 680; letter-spacing: -0.018em; }
+h3 { font-size: 1.28rem; font-weight: 620; letter-spacing: -0.005em; line-height: 1.2; }
+p { text-wrap: pretty; }
 p { margin: 0 0 1em; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
@@ -72,16 +81,31 @@ p { margin: 0 0 1em; }
   padding: 14px 22px; border-radius: 6px;
   font-weight: 650; text-decoration: none; line-height: 1;
   border: 2px solid var(--indigo);
-  transition: background-color .15s, color .15s;
+  position: relative; overflow: hidden; isolation: isolate;
+  transition: color .35s var(--ease), border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
 }
+.btn::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: var(--btn-fill, var(--ink)); transform: scaleX(0); transform-origin: right;
+  transition: transform .45s var(--ease-out);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -14px rgba(13, 26, 58, .55); }
+.btn:hover::before { transform: scaleX(1); transform-origin: left; }
+.btn:active { transform: translateY(0); }
 .btn--solid { background: var(--indigo); color: var(--white); }
-.btn--solid:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.btn--solid:hover { border-color: var(--ink); color: var(--white); }
 .btn--line { color: var(--indigo); background: transparent; }
-.btn--line:hover { background: var(--indigo); color: var(--white); }
+.btn--line { --btn-fill: var(--indigo); }
+.btn--line:hover { color: var(--white); }
 .btn--light { border-color: var(--white); color: var(--white); }
-.btn--light:hover { background: var(--white); color: var(--indigo); }
-.text-link { font-weight: 650; text-decoration: none; border-bottom: 2px solid var(--sky); padding-bottom: 2px; color: var(--indigo); }
-.text-link:hover { border-color: var(--indigo); }
+.btn--light { --btn-fill: var(--white); }
+.btn--light:hover { color: var(--indigo); }
+.text-link {
+  font-weight: 650; text-decoration: none; color: var(--indigo); padding-bottom: 3px;
+  background: linear-gradient(var(--indigo), var(--indigo)) left bottom / 0 2px no-repeat, linear-gradient(var(--sky), var(--sky)) left bottom / 100% 2px no-repeat;
+  transition: background-size .45s var(--ease-out);
+}
+.text-link:hover { background-size: 100% 2px, 100% 2px; }
 
 /* Accessibility */
 .skip-link { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 6px; }
@@ -89,7 +113,37 @@ p { margin: 0 0 1em; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+/* Motion */
+::selection { background: var(--sky); color: #fff; }
+
+/* Page transitions between pages (browsers that support them) */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .28s var(--ease) both; }
+::view-transition-new(root) { animation: vt-in .5s var(--ease-out) both; }
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--ease-out); }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* Reveal on scroll: only once the script has run, so content is never hidden without it */
+.rv [data-r] { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0s); }
+.rv [data-r='media'] { opacity: 0; transform: translateY(18px); overflow: hidden; transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out); transition-delay: var(--d, 0s); }
+.rv [data-r='media'] img { transform: scale(1.12); transition: transform 1.6s var(--ease-out); transition-delay: var(--d, 0s); }
+.rv [data-r].in { opacity: 1; transform: none; }
+.rv [data-r='media'].in img { transform: none; }
+
+/* Zoom on hover for images inside a media frame */
+.media { overflow: hidden; border-radius: 6px; }
+.media img { transition: transform .9s var(--ease-out), filter .6s var(--ease); }
+a:hover .media img, .media:hover img { transform: scale(1.05); }
+
+/* Reading progress on articles */
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: linear-gradient(90deg, var(--sky), var(--indigo)); transform: scaleX(var(--p, 0)); transform-origin: left; pointer-events: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  .rv [data-r], .rv [data-r='media'], .rv [data-r='media'] img { opacity: 1 !important; transform: none !important; }
+  @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+.rv .welcome-photo[data-r] { overflow: visible; }
+.rv .welcome-photo[data-r] img { transform: none; }

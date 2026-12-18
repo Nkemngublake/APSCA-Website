@@ -42,5 +42,30 @@ const ogImage = new URL(image, Astro.site);
     <Header />
     <main id="contenu"><slot /></main>
     <Footer />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        var header = document.querySelector('.site-header');
+        var onScroll = function () { if (header) header.classList.toggle('scrolled', window.scrollY > 24); };
+        onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        var media = 'main .gallery li, main .welcome-photo, main .cover-wrap, main .media';
+        var text = 'main .section-head, main .section > .wrap > h2, main .section > .wrap > .lead, main .card, main .latest li, main .feature-text, main .welcome-text > *, main .prose > *, main .standfirst, main [class*="grid"] > *:not(.media), main .panels .wrap > *, main .newsletter .wrap > *, main .page-head .wrap > *, main .share, main .event, main .projet, main .service';
+        var els = [];
+        document.querySelectorAll(media).forEach(function (el) { if (el.closest('[data-r]')) return; el.setAttribute('data-r', 'media'); els.push(el); });
+        document.querySelectorAll(text).forEach(function (el) { if (!el.hasAttribute('data-r') && !el.closest('[data-r]')) { el.setAttribute('data-r', ''); els.push(el); } });
+        var vh = window.innerHeight;
+        els.forEach(function (el) {
+          var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+          el.style.setProperty('--d', (Math.min(sib, 5) * 0.08) + 's');
+          if (el.getBoundingClientRect().top < vh * 0.92) el.classList.add('in');
+        });
+        d.classList.add('rv');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        els.forEach(function (el) { if (!el.classList.contains('in')) io.observe(el); });
+      })();
+    </script>
   </body>
 </html>
