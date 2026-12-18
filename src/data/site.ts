@@ -11,6 +11,14 @@ export const site = {
   },
 };
 
+// Regional offices (antennes)
+export const antennes = [
+  { region: 'Centre', city: 'Yaoundé', note: 'Siège' },
+  { region: 'Adamaoua', city: 'Ngaoundéré' },
+  { region: 'Nord', city: 'Garoua' },
+  { region: 'Extrême-Nord', city: 'Maroua' },
+];
+
 export const nav = [
   { href: '/a-propos', label: 'À propos' },
   { href: '/expertise', label: 'Expertise' },

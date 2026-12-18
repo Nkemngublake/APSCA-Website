@@ -42,6 +42,6 @@ Beaucoup de ces gestes ne coûtent presque rien, et chacun se sent attendu.
 - Inviter les associations de personnes handicapées aux réunions sur la santé.
 - Combattre les préjugés : le handicap n’est ni une malédiction, ni contagieux.
 
-Aux organisations de personnes handicapées du Nord et de l’Extrême-Nord : vos conseils sur des formats accessibles pour nos messages de santé sont les bienvenus. [Écrivez-nous](/collaborer).
+Aux organisations de personnes handicapées des régions où nous travaillons : vos conseils sur des formats accessibles pour nos messages de santé sont les bienvenus. [Écrivez-nous](/collaborer).
 
 *Source : Organisation mondiale de la Santé, Rapport mondial sur l’équité en santé pour les personnes handicapées (2022).*

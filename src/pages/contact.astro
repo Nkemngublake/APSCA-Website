@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Social from '../components/Social.astro';
-import { site } from '../data/site';
+import { site, antennes } from '../data/site';
 ---
 <Base title="Contact" description="Contacter APSCA, Action pour la Promotion de la Santé au Cameroun.">
   <PageHead title="Contact" intro="Une question, une demande des médias : écrivez-nous.">
@@ -21,9 +21,8 @@ import { site } from '../data/site';
         <p class="muted">Nos actualités et conseils santé y sont publiés chaque semaine.</p>
       </div>
       <div class="block">
-        <h2>Siège</h2>
-        <p>{site.city}</p>
-        <p class="muted">Antenne régionale dans le Nord.</p>
+        <h2>Nos bureaux</h2>
+        <ul class="offices">{antennes.map((a) => <li><strong>{a.city}</strong> ({a.region}){a.note ? `, ${a.note.toLowerCase()}` : ''}</li>)}</ul>
       </div>
     </div>
     <div class="wrap">
@@ -37,6 +36,8 @@ import { site } from '../data/site';
   .block h2 { font-size: 1.25rem; }
   .big { font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 650; overflow-wrap: anywhere; }
   .muted { color: var(--muted); }
+  .offices { list-style: none; padding: 0; margin: 0; }
+  .offices li { padding: 6px 0; border-bottom: 1px solid var(--line); }
   .health { margin-top: 56px; padding: 20px 24px; background: var(--mist); border-left: 4px solid var(--gold); max-width: 70ch; }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
 </style>

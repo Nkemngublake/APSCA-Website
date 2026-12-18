@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
 import EventRow from '../components/EventRow.astro';
 import Social from '../components/Social.astro';
-import { site, services } from '../data/site';
+import { site, services, antennes } from '../data/site';
 import { published, events, formatDate, kindPath, kindLabel } from '../lib/content';
 
 const actus = await published('actualites');
@@ -38,7 +38,7 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
     <div class="wrap facts-grid">
       <p><strong>Apolitique, laïque, à but non lucratif</strong>Une organisation de la société civile camerounaise.</p>
       <p><strong>Un consortium de consultants</strong>Gestion de projets, suivi-évaluation, recherche, conformité.</p>
-      <p><strong>Siège à Yaoundé</strong>Et une antenne régionale dans le Nord.</p>
+      <p><strong>Quatre régions</strong>Siège à Yaoundé, antennes à Ngaoundéré, Garoua et Maroua.</p>
     </div>
   </section>
 
@@ -81,7 +81,22 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
     </div>
   </section>
 
-  <section class="section" aria-labelledby="exp-title">
+  <section class="section where" aria-labelledby="where-title">
+    <div class="wrap where-grid">
+      <div>
+        <h2 id="where-title">Où nous travaillons</h2>
+        <p class="lead">Nos équipes sont présentes dans quatre régions du Cameroun, au plus près des districts de santé et des communautés.</p>
+        <a class="text-link" href="/a-propos#ou-nous-travaillons">Nos antennes</a>
+      </div>
+      <ul class="offices">
+        {antennes.map((a) => (
+          <li><span class="reg">{a.region}</span><span class="city">{a.city}</span>{a.note && <span class="note">{a.note}</span>}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="exp-title">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -99,7 +114,7 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
     </div>
   </section>
 
-  <section class="section section--mist" aria-labelledby="ev-title">
+  <section class="section" aria-labelledby="ev-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="ev-title">Événements et webinaires</h2>
@@ -205,7 +220,15 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
   .expertise .ask p { color: #d8e6f7; margin-bottom: 18px; }
   .expertise .ask .btn { padding: 10px 14px; }
 
-  .ev-empty { display: flex; gap: 32px; align-items: center; justify-content: space-between; background: #fff; border-left: 4px solid var(--sky); padding: 24px 28px; flex-wrap: wrap; }
+  .where { border-bottom: 1px solid var(--line); }
+  .where-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: center; }
+  .offices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .offices li { position: relative; border-top: 4px solid var(--indigo); background: var(--mist); padding: 18px 20px 20px; }
+  .reg { display: block; font-size: .9rem; color: var(--muted); }
+  .city { display: block; font-variation-settings: 'wdth' 118; font-weight: 800; font-size: 1.6rem; color: var(--indigo); line-height: 1.1; margin-top: 4px; }
+  .note { position: absolute; top: 14px; right: 14px; background: var(--indigo); color: #fff; font-size: .78rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .expertise li { background: #fff; }
+  .ev-empty { display: flex; gap: 32px; align-items: center; justify-content: space-between; background: var(--mist); border-left: 4px solid var(--sky); padding: 24px 28px; flex-wrap: wrap; }
   .ev-empty p { margin: 0; max-width: 70ch; }
 
   .panel { display: grid; grid-template-columns: 1fr 1fr; height: 460px; }
@@ -225,7 +248,7 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
 
   @media (max-width: 1000px) { .highlights { grid-template-columns: repeat(2, 1fr); } .expertise { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 860px) {
-    .news, .nl-grid { grid-template-columns: 1fr; }
+    .news, .nl-grid, .where-grid { grid-template-columns: 1fr; }
     .facts-grid { grid-template-columns: 1fr; }
     .facts p, .facts p + p { padding: 16px 0; border-left: 0; }
     .facts p + p { border-top: 1px solid rgba(255,255,255,.22); }
