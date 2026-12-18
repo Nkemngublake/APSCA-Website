@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site, services } from '../data/site';
+---
+<Base title="Collaborer avec APSCA" description="Demander l’appui d’APSCA : consultance, recherche, suivi-évaluation, mise en œuvre de projets de santé, partenariats.">
+  <PageHead title="Collaborer avec nous" intro="Institutions, bailleurs, ONG, chercheurs, organisations communautaires : dites-nous ce dont vous avez besoin, nous revenons vers vous rapidement." />
+  <section class="section">
+    <div class="wrap two">
+      <form id="collab" class="form" novalidate>
+        <div class="row">
+          <label>Nom et prénom<input name="nom" autocomplete="name" required /></label>
+          <label>Organisation<input name="organisation" autocomplete="organization" /></label>
+        </div>
+        <div class="row">
+          <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Téléphone (facultatif)<input name="telephone" type="tel" autocomplete="tel" /></label>
+        </div>
+        <label>Type de demande
+          <select name="type" required>
+            <option value="">Choisir</option>
+            {services.map((s) => <option>{s.title}</option>)}
+            <option>Partenariat de mise en œuvre</option>
+            <option>Demande des médias</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label>Votre besoin<textarea name="message" rows="6" required placeholder="Contexte, zone géographique, calendrier, budget indicatif si vous le connaissez"></textarea></label>
+        <p class="hint">En cliquant sur le bouton, votre application email s’ouvre avec le message prêt à envoyer à {site.email}. Aucune donnée n’est enregistrée sur ce site.</p>
+        <p class="error" role="alert" hidden>Merci de remplir votre nom, votre email, le type de demande et votre besoin.</p>
+        <button class="btn btn--solid" type="submit">Préparer mon email</button>
+      </form>
+      <aside class="side">
+        <h2>Écrire directement</h2>
+        <p><a href={`mailto:${site.email}?subject=${encodeURIComponent('Demande de collaboration')}`}>{site.email}</a></p>
+        <h2>Ce que nous proposons</h2>
+        <ul>{services.map((s) => <li><a href={`/expertise#${s.slug}`}>{s.title}</a></li>)}</ul>
+      </aside>
+    </div>
+  </section>
+</Base>
+<script define:vars={{ email: site.email }}>
+  const form = document.getElementById('collab');
+  const err = form.querySelector('.error');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    if (!d.get('nom') || !d.get('email') || !d.get('type') || !d.get('message')) { err.hidden = false; return; }
+    err.hidden = true;
+    const subject = `Demande de collaboration : ${d.get('type')}`;
+    const body = [
+      `Nom : ${d.get('nom')}`,
+      `Organisation : ${d.get('organisation') || ''}`,
+      `Email : ${d.get('email')}`,
+      `Téléphone : ${d.get('telephone') || ''}`,
+      `Type de demande : ${d.get('type')}`,
+      '',
+      d.get('message'),
+    ].join('\n');
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+<style>
+  .two { display: grid; grid-template-columns: 1.5fr 1fr; gap: 64px; align-items: start; }
+  .form { display: grid; gap: 18px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { display: grid; gap: 6px; font-weight: 600; color: var(--ink); }
+  input, select, textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #b9c6da; border-radius: 6px; background: #fff; color: var(--text); }
+  input:focus, select:focus, textarea:focus { border-color: var(--indigo); }
+  .hint { color: var(--muted); font-size: .92rem; margin: 0; }
+  .error { color: #a1182e; font-weight: 600; margin: 0; }
+  .form .btn { justify-self: start; cursor: pointer; font: inherit; font-weight: 650; }
+  .side { border-top: 4px solid var(--indigo); padding-top: 16px; }
+  .side h2 { font-size: 1.2rem; margin-top: 8px; }
+  .side ul { padding-left: 1.1em; }
+  @media (max-width: 860px) { .two, .row { grid-template-columns: 1fr; } }
+</style>

@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import { projets } from '../data/site';
 ---
 <Base title="Projets" description="Les projets de santé publique conduits par APSCA au Cameroun.">
-  <PageHead title="Nos projets" intro="Quelques interventions conduites par APSCA avec ses partenaires." />
+  <PageHead title="Nos projets" intro="Quelques interventions conduites par APSCA avec ses partenaires. Pour un appui technique ou une collaboration, consultez notre expertise." />
   <section class="section">
     <div class="wrap">
       {projets.map((p) => (
@@ -13,8 +13,16 @@ import { projets } from '../data/site';
             <p class="meta"><span>{p.domain}</span><span>{p.period}</span></p>
             <h2>{p.title}</h2>
             <p>{p.text}</p>
+            {p.photo && (
+              <figure class="real"><img src={p.photo.src} alt={p.photo.alt} loading="lazy" width="600" height="306" /><figcaption>{p.photo.caption}</figcaption></figure>
+            )}
           </div>
-          {p.image ? <img src={p.image} alt={p.imageAlt} loading="lazy" width="900" height="600" /> : <div class="no-img" aria-hidden="true"></div>}
+          {p.image && (
+            <figure class="visual">
+              <img src={p.image} alt={p.imageAlt} loading="lazy" width="1536" height="1024" />
+              {p.illustration && <figcaption>Image d’illustration</figcaption>}
+            </figure>
+          )}
         </article>
       ))}
     </div>
@@ -28,6 +36,9 @@ import { projets } from '../data/site';
   .meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: .92rem; }
   .meta span:first-child { color: var(--indigo); font-weight: 650; }
   .projet img { border-radius: 4px; aspect-ratio: 3/2; object-fit: cover; width: 100%; }
-  .no-img { display: none; }
+  figure { margin: 0; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: 8px; }
+  .real { max-width: 340px; margin-top: 20px; }
+  .projet .real img { border-radius: 4px; aspect-ratio: auto; object-fit: contain; }
   @media (max-width: 860px) { .projet { grid-template-columns: 1fr; gap: 20px; } }
 </style>

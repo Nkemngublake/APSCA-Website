@@ -17,7 +17,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
           <li><a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
       </ul>
-      <a href="/contact" class="btn btn--solid menu-cta" aria-current={path === '/contact' ? 'page' : undefined}>Contact</a>
+      <a href="/collaborer" class="btn btn--solid menu-cta" aria-current={path === "/collaborer" ? "page" : undefined}>Collaborer</a>
     </nav>
   </div>
 </header>

@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { services, themes } from '../data/site';
+---
+<Base title="Expertise et consultance" description="APSCA réunit un consortium de consultants en santé publique : gestion de projets, mise en œuvre, conformité, suivi-évaluation, recherche et formation.">
+  <PageHead title="Notre expertise" intro="APSCA réunit un consortium de consultants et d’experts en santé publique. Nous accompagnons institutions, bailleurs, ONG et organisations communautaires, de la conception d’un projet à l’évaluation de ses résultats.">
+    <p class="head-cta"><a class="btn btn--solid" href="/collaborer">Demander notre appui</a></p>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="visually-hidden">Nos services</h2>
+      <div class="services">
+        {services.map((s) => (
+          <article id={s.slug} class="service">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap two">
+      <div>
+        <h2>Nos thématiques</h2>
+        <p class="lead">Les domaines de santé publique sur lesquels nos équipes et nos consultants interviennent.</p>
+      </div>
+      <ul class="themes">{themes.map((t) => <li>{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Comment nous travaillons avec vous</h2>
+      <ol class="steps">
+        <li><h3>Échange</h3><p>Vous nous présentez votre besoin : appui ponctuel, mission de consultance, étude ou partenariat de mise en œuvre.</p></li>
+        <li><h3>Proposition</h3><p>Nous constituons l’équipe adaptée et vous envoyons une note technique et financière.</p></li>
+        <li><h3>Réalisation</h3><p>Nous menons la mission avec des points d’étape réguliers et une attention constante à la qualité des données.</p></li>
+        <li><h3>Restitution</h3><p>Livrables, rapport et recommandations utilisables, partagés avec les acteurs concernés.</p></li>
+      </ol>
+      <p><a class="btn btn--solid" href="/collaborer">Nous proposer une collaboration</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .head-cta { margin-top: 24px; }
+  .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+  .service { border-top: 1px solid var(--line); padding: 28px 0 20px; scroll-margin-top: 100px; }
+  .service h3 { font-size: 1.45rem; font-variation-settings: 'wdth' 115; color: var(--indigo); }
+  .service > p { color: var(--muted); max-width: 54ch; }
+  .service ul { padding-left: 1.1em; margin: 0; }
+  .service li { margin-bottom: 4px; }
+  .service li::marker { color: var(--sky); }
+  .two { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: start; }
+  .themes { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .themes li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-weight: 600; color: var(--ink); }
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 32px 0 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .steps li { counter-increment: step; border-top: 4px solid var(--indigo); padding-top: 16px; }
+  .steps li::before { content: counter(step); display: block; font-variation-settings: 'wdth' 125; font-weight: 800; font-size: 2.4rem; color: var(--sky); line-height: 1; margin-bottom: 10px; }
+  .steps p { color: var(--muted); }
+  @media (max-width: 900px) { .services, .two { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+</style>

@@ -13,10 +13,11 @@ export const site = {
 
 export const nav = [
   { href: '/a-propos', label: 'À propos' },
+  { href: '/expertise', label: 'Expertise' },
   { href: '/projets', label: 'Projets' },
   { href: '/actualites', label: 'Actualités' },
   { href: '/conseils-sante', label: 'Conseils santé' },
-  { href: '/nous-rejoindre', label: 'Nous rejoindre' },
+  { href: '/nous-rejoindre', label: 'Carrières' },
 ];
 
 // Strategic objectives (from APSCA's statutes as shown on the previous site)
@@ -37,8 +38,10 @@ export const projets = [
     period: 'Mai à décembre 2025',
     status: 'Terminé',
     domain: 'Suivi communautaire',
-    image: '/images/projets/c19rm-01.webp',
-    imageAlt: 'Participants du projet C19RM réunis devant un bâtiment',
+    image: '/images/projets/suivi-communautaire-illustration.webp',
+    imageAlt: 'Une enquêtrice communautaire recueille l’avis d’un usager à l’entrée d’un centre de santé',
+    illustration: true,
+    photo: { src: '/images/projets/c19rm-01.webp', alt: 'Les participants du projet C19RM réunis', caption: 'Les équipes du projet C19RM.' },
     text: 'Dans le cadre du mécanisme de riposte au COVID-19 (C19RM), APSCA a conduit un volet de suivi dirigé par la communauté dans les districts de santé d’Odza, Biyem-Assi et Efoulan. Les retours des usagers sur la qualité des soins ont été recueillis pour repérer les blocages et plaider pour des améliorations.',
   },
   {
@@ -46,8 +49,9 @@ export const projets = [
     period: '2024 à 2025',
     status: 'À confirmer',
     domain: 'Renforcement des capacités',
-    image: '/images/projets/asc-formation-01.webp',
-    imageAlt: 'Session de formation d’agents de santé communautaires en salle',
+    image: '/images/projets/asc-formation-illustration.webp',
+    imageAlt: 'Des agents de santé communautaires s’exercent à mesurer le périmètre brachial pendant une formation',
+    illustration: true,
     text: 'Formation d’agents de santé communautaires aux soins de santé primaires : prise en charge intégrée des maladies de l’enfant, suivi nutritionnel, surveillance épidémiologique et collecte de données, avec un encadrement et des supervisions formatives.',
   },
   {
@@ -55,6 +59,9 @@ export const projets = [
     period: '2023',
     status: 'Terminé',
     domain: 'Santé publique',
+    image: '/images/projets/vih-sensibilisation-illustration.webp',
+    imageAlt: 'Une éducatrice en santé anime une séance de sensibilisation au VIH devant un groupe d’adultes',
+    illustration: true,
     text: 'Sessions de sensibilisation sur la prévention du VIH, la lutte contre la stigmatisation et l’orientation vers le dépistage volontaire.',
   },
   {
@@ -62,6 +69,22 @@ export const projets = [
     period: '2022',
     status: 'Terminé',
     domain: 'Santé publique',
+    image: '/images/projets/tuberculose-illustration.webp',
+    imageAlt: 'Un agent de santé communautaire accompagne une patiente sous traitement contre la tuberculose',
+    illustration: true,
     text: 'Appui au dépistage actif et au suivi des patients sous traitement, avec un accompagnement pour limiter les abandons de traitement.',
   },
 ];
+
+// Consultancy and technical services offered by APSCA's consortium of consultants
+export const services = [
+  { slug: 'gestion-de-projets', title: 'Gestion de projets', text: 'Planification, budgétisation, pilotage et coordination de projets de santé, du montage de la proposition à la clôture.', items: ['Conception de projets et rédaction de propositions', 'Plans de travail, budgets et chronogrammes', 'Coordination des partenaires et des équipes de terrain', 'Rapports techniques et financiers aux bailleurs'] },
+  { slug: 'mise-en-oeuvre', title: 'Mise en œuvre de programmes', text: 'Déploiement d’interventions communautaires et en formation sanitaire, en lien avec les districts de santé.', items: ['Sensibilisation et mobilisation communautaire', 'Création de la demande pour le dépistage, la vaccination et les soins', 'Appui aux agents de santé communautaires', 'Suivi dirigé par la communauté'] },
+  { slug: 'conformite', title: 'Conformité et gestion des subventions', text: 'Respect des exigences des bailleurs et des procédures nationales, pour des projets transparents et auditables.', items: ['Procédures administratives et financières', 'Préparation aux audits et contrôles', 'Gestion des risques et des sous-subventions', 'Protection des données et consentement'] },
+  { slug: 'suivi-evaluation', title: 'Suivi et évaluation', text: 'Des données fiables pour piloter les programmes et rendre compte des résultats.', items: ['Cadres de suivi-évaluation et indicateurs', 'Qualité et réconciliation des données', 'Systèmes d’information sanitaire et tableaux de bord', 'Évaluations à mi-parcours et finales'] },
+  { slug: 'recherche', title: 'Recherche', text: 'Des études rigoureuses pour comprendre les besoins et mesurer ce qui marche.', items: ['Recherche opérationnelle et études de mise en œuvre', 'Enquêtes quantitatives et analyses statistiques', 'Études qualitatives : entretiens, groupes de discussion', 'Analyse épidémiologique et rédaction scientifique'] },
+  { slug: 'renforcement-des-capacites', title: 'Renforcement des capacités', text: 'Formations pratiques, mentorat et supervision formative pour les personnels de santé et les organisations.', items: ['Formation des agents de santé communautaires', 'Formation en gestion et analyse des données', 'Mentorat et supervision formative', 'Appui organisationnel aux associations locales'] },
+  { slug: 'communication', title: 'Communication pour la santé', text: 'Des messages clairs, justes et adaptés aux cultures et aux langues locales.', items: ['Communication pour le changement social et comportemental', 'Contenus pour les réseaux sociaux et la radio', 'Messages en français, en anglais et en langues locales', 'Lutte contre les rumeurs et la désinformation'] },
+];
+
+export const themes = ['VIH et hépatites', 'Tuberculose', 'Paludisme', 'Santé de la mère et de l’enfant', 'Vaccination', 'Choléra et urgences sanitaires', 'Couverture Santé Universelle', 'Santé des adolescents'];

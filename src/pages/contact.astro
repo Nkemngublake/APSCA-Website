@@ -5,13 +5,15 @@ import Social from '../components/Social.astro';
 import { site } from '../data/site';
 ---
 <Base title="Contact" description="Contacter APSCA, Action pour la Promotion de la Santé au Cameroun.">
-  <PageHead title="Contact" intro="Une question, un projet de partenariat, une demande des médias : écrivez-nous." />
+  <PageHead title="Contact" intro="Une question, une demande des médias : écrivez-nous.">
+    <p>Pour une mission de consultance, une étude ou un partenariat, utilisez notre <a href="/collaborer">formulaire de collaboration</a>.</p>
+  </PageHead>
   <section class="section">
     <div class="wrap grid">
       <div class="block">
         <h2>Email</h2>
         <p><a class="big" href={`mailto:${site.email}`}>{site.email}</a></p>
-        <p class="muted">Nous répondons en français ou en anglais.</p>
+        
       </div>
       <div class="block">
         <h2>Réseaux sociaux</h2>
