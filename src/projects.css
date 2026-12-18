@@ -202,6 +202,7 @@
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
 }
 
+.modal-project-description,
 #modal-project-description {
     font-size: 1.05rem;
     color: var(--text-color);
@@ -246,4 +247,16 @@
 
 .read-more-btn:hover {
     transform: translateX(5px);
+}
+
+#close-project-modal {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 2;
+}
+
+/* Show the modal instantly (opacity still fades) so focus can move into it */
+.modal.show {
+    transition: opacity 0.3s ease, visibility 0s;
 }

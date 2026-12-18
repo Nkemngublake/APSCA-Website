@@ -14,6 +14,15 @@
   --font-body: 'Inter', sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 90px;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -30,12 +39,15 @@ body {
 }
 
 .hero-background {
-  position: fixed;
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  min-height: 640px;
+  max-height: 900px;
   z-index: -1;
+  overflow: hidden;
 }
 
 .hero-background img {
@@ -50,7 +62,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(240, 244, 248, 1) 100%);
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.6) 50%, #ffffff 100%);
 }
 
 .container {
@@ -92,6 +104,7 @@ body {
 
 .logo img {
   height: 40px;
+  width: 40px;
 }
 
 .desktop-nav {
@@ -139,13 +152,15 @@ body {
   flex-direction: column;
   gap: 20px;
   transform: translateY(-100%);
-  transition: transform 0.3s ease;
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
   z-index: 999;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 .mobile-nav.active {
   transform: translateY(0);
+  visibility: visible;
 }
 
 .mobile-nav a {
@@ -177,7 +192,7 @@ body {
 
 .tagline {
   font-size: 1.25rem;
-  color: var(--text-light);
+  color: #334155;
   margin-bottom: 48px;
   max-width: 700px;
   margin-left: auto;
@@ -333,13 +348,13 @@ footer {
   animation: fadeIn 1s ease forwards;
 }
 
-.fade-in-up {
+.js .fade-in-up {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.fade-in-up.visible {
+.js .fade-in-up.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -386,5 +401,50 @@ footer {
 
   .header-content {
     padding: 0 10px;
+  }
+}
+
+/* Accessibility */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 3000;
+  background: var(--primary-color);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .fade-in,
+  .js .fade-in-up {
+    opacity: 1;
+    transform: none;
   }
 }

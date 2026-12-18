@@ -79,7 +79,9 @@
 }
 
 .job-description {
-    display: none; /* Hide description in list view for cleaner look */
+    margin-top: 10px;
+    color: #475569;
+    font-size: 0.95rem;
 }
 
 .apply-btn {
@@ -135,7 +137,11 @@
 }
 
 .close-modal {
-    color: #aaa;
+    background: none;
+    border: none;
+    line-height: 1;
+    padding: 4px 8px;
+    color: #64748b;
     float: right;
     font-size: 28px;
     font-weight: bold;
@@ -180,8 +186,7 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-    outline: none;
-    border-color: var(--primary-color);
+    border-color: var(--secondary-color);
     box-shadow: 0 0 0 3px rgba(0, 168, 107, 0.1);
 }
 

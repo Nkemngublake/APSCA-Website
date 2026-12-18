@@ -3,11 +3,34 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0f172a" />
   <title>APSCA - Action pour la Promotion de la Santé au Cameroun</title>
   <meta name="description"
     content="APSCA est une association apolitique et laïque œuvrant pour la promotion de la santé et le développement communautaire au Cameroun." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="APSCA" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="APSCA - Action pour la Promotion de la Santé au Cameroun" />
+  <meta property="og:description" content="Association apolitique et laïque au service de la santé des communautés au Cameroun." />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "APSCA - Action pour la Promotion de la Santé au Cameroun",
+    "alternateName": "APSCA",
+    "email": "actionpromotion.santeca@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Yaoundé", "addressCountry": "CM" },
+    "sameAs": ["https://www.linkedin.com/company/103661043"]
+  }
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -17,25 +40,27 @@
 </head>
 
 <body>
-  <div class="hero-background">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <div class="hero-background" aria-hidden="true">
     <div class="overlay"></div>
-    <img src="/images/hero_final.png" alt="APSCA Field Work - Community Health" />
+    <img src="/images/hero.webp" alt="" width="1024" height="1024" fetchpriority="high" />
   </div>
 
   <header class="glass-header">
     <div class="container header-content">
-      <a href="#" class="logo">
-        <img src="/logo.jpeg" alt="APSCA Logo" />
+      <a href="#top" class="logo" aria-label="APSCA, retour en haut de page">
+        <img src="/logo-mark.png" alt="" width="40" height="40" />
         <span>APSCA</span>
       </a>
-      <nav class="desktop-nav">
+      <nav class="desktop-nav" aria-label="Navigation principale">
         <a href="#mission">Mission</a>
         <a href="#objectifs">Objectifs</a>
         <a href="#projets">Projets</a>
         <a href="#recrutement">Recrutement</a>
         <a href="#contact" class="btn-primary">Contact</a>
       </nav>
-      <button class="mobile-menu-btn" aria-label="Menu">
+      <button class="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav">
         <span class="bar"></span>
         <span class="bar"></span>
         <span class="bar"></span>
@@ -43,16 +68,16 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile">
     <a href="#mission">Mission</a>
     <a href="#objectifs">Objectifs</a>
     <a href="#projets">Projets</a>
     <a href="#recrutement">Recrutement</a>
     <a href="#contact">Contact</a>
-  </div>
+  </nav>
 
-  <main>
-    <section class="hero">
+  <main id="contenu">
+    <section class="hero" id="top">
       <div class="container hero-content">
         <h1 class="fade-in">Action pour la Promotion de la Santé au Cameroun</h1>
         <p class="tagline fade-in delay-1">Une association au service des communautés pour un avenir plus sain.</p>
@@ -85,42 +110,42 @@
         <h2 class="section-title fade-in-up">Nos Objectifs Stratégiques</h2>
         <div class="objectives-grid">
           <div class="glass-card objective-card fade-in-up delay-1">
-            <div class="icon">🏥</div>
+            <div class="icon" aria-hidden="true">🏥</div>
             <h3>Renforcement des Systèmes de Santé</h3>
             <p>Consolider les infrastructures sanitaires et optimiser les systèmes communautaires pour une résilience
               accrue.</p>
           </div>
           <div class="glass-card objective-card fade-in-up delay-2">
-            <div class="icon">📢</div>
+            <div class="icon" aria-hidden="true">📢</div>
             <h3>Promotion de la Santé Publique</h3>
             <p>Stimuler la demande et l'accès aux services essentiels (VIH, Tuberculose, Paludisme, Santé Maternelle et
               Infantile).</p>
           </div>
           <div class="glass-card objective-card fade-in-up delay-3">
-            <div class="icon">🛠️</div>
+            <div class="icon" aria-hidden="true">🛠️</div>
             <h3>Expertise Technique</h3>
             <p>Fournir une assistance technique de pointe pour le développement d'outils stratégiques et la gestion des
               données sanitaires.</p>
           </div>
           <div class="glass-card objective-card fade-in-up delay-4">
-            <div class="icon">📊</div>
+            <div class="icon" aria-hidden="true">📊</div>
             <h3>Gestion de Projets</h3>
             <p>Concevoir, implémenter et évaluer des programmes de santé publique à fort impact social.</p>
           </div>
           <div class="glass-card objective-card fade-in-up delay-1">
-            <div class="icon">🎓</div>
+            <div class="icon" aria-hidden="true">🎓</div>
             <h3>Renforcement des Capacités</h3>
             <p>Assurer la formation continue, le mentorat et la supervision formative des personnels de santé et agents
               communautaires.</p>
           </div>
           <div class="glass-card objective-card fade-in-up delay-2">
-            <div class="icon">🤝</div>
+            <div class="icon" aria-hidden="true">🤝</div>
             <h3>Partenariats Stratégiques</h3>
             <p>Tisser des alliances solides avec les institutions gouvernementales, les bailleurs internationaux et la
               société civile.</p>
           </div>
           <div class="glass-card objective-card fade-in-up delay-3">
-            <div class="icon">🗣️</div>
+            <div class="icon" aria-hidden="true">🗣️</div>
             <h3>Engagement Communautaire</h3>
             <p>Garantir une participation active et inclusive des communautés dans la gouvernance de la santé.</p>
           </div>
@@ -155,30 +180,30 @@
   </main>
 
   <!-- Application Modal -->
-  <div id="application-modal" class="modal">
+  <div id="application-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-job-title">
     <div class="modal-content glass-card">
-      <span class="close-modal">&times;</span>
+      <button type="button" class="close-modal" aria-label="Fermer">&times;</button>
       <h2 id="modal-job-title">Postuler</h2>
       <form id="application-form">
         <div class="form-group">
           <label for="name">Nom complet</label>
-          <input type="text" id="name" required placeholder="Votre nom">
+          <input type="text" id="name" name="name" autocomplete="name" required placeholder="Votre nom">
         </div>
         <div class="form-group">
           <label for="email">Email</label>
-          <input type="email" id="email" required placeholder="votre@email.com">
+          <input type="email" id="email" name="email" autocomplete="email" required placeholder="votre@email.com">
         </div>
         <div class="form-group">
           <label for="phone">Téléphone</label>
-          <input type="tel" id="phone" required placeholder="+237 ...">
+          <input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="+237 ...">
         </div>
         <div class="form-group">
           <label for="cv">CV (PDF)</label>
-          <input type="file" id="cv" accept=".pdf" required>
+          <input type="file" id="cv" name="cv" accept=".pdf" required>
         </div>
         <div class="form-group">
           <label for="message">Message (Optionnel)</label>
-          <textarea id="message" rows="3" placeholder="Pourquoi vous ?"></textarea>
+          <textarea id="message" name="message" rows="3" placeholder="Pourquoi vous ?"></textarea>
         </div>
         <button type="submit" class="btn-primary">Envoyer ma candidature</button>
       </form>
@@ -186,17 +211,17 @@
   </div>
 
   <!-- Project Details Modal -->
-  <div id="project-modal" class="modal">
+  <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
     <div class="modal-content glass-card project-modal-content">
-      <span class="close-modal" id="close-project-modal">&times;</span>
+      <button type="button" class="close-modal" id="close-project-modal" aria-label="Fermer">&times;</button>
       <div class="project-modal-header">
         <span id="modal-project-category" class="project-category"></span>
         <h2 id="modal-project-title"></h2>
         <span id="modal-project-date" class="project-date"></span>
       </div>
       <div class="project-modal-body">
-        <img id="modal-project-image" src="" alt="Project Image" class="modal-project-img">
-        <p id="modal-project-description" class="project-description"></p>
+        <img id="modal-project-image" alt="" class="modal-project-img">
+        <p id="modal-project-description" class="modal-project-description"></p>
       </div>
     </div>
   </div>
@@ -212,7 +237,7 @@
         <a href="#">Confidentialité</a>
       </div>
       <div class="copyright">
-        &copy; 2025 APSCA. Tous droits réservés.
+        &copy; <span id="year">2026</span> APSCA. Tous droits réservés.
       </div>
     </div>
   </footer>
