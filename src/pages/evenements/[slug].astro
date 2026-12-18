@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import { render } from 'astro:content';
 import { events, formatDate, formatTime } from '../../lib/content';
+import { langOf, tr, u } from '../../i18n';
 
 export async function getStaticPaths() {
   const { upcoming, past } = await events();
@@ -12,29 +13,32 @@ const { entry } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const isPast = (d.end ?? d.start).getTime() < Date.now();
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const fmt = lang === 'en' ? ({ Webinaire: 'Webinar', Présentiel: 'In person', Hybride: 'Hybrid' } as any)[d.format] : d.format;
 ---
 <Base title={d.title} description={d.summary} image={d.image}>
   <article>
     <header class="head">
       <div class="wrap narrow">
-        <p class="crumb"><a href="/evenements">Tous les événements</a></p>
+        <p class="crumb"><a href={u('/evenements', lang)}>{t('Tous les événements', 'All events')}</a></p>
         <h1>{d.title}</h1>
         <dl class="facts">
-          <div><dt>Date</dt><dd>{formatDate(d.start)}</dd></div>
-          <div><dt>Heure</dt><dd>{formatTime(d.start)}{d.end && ` à ${formatTime(d.end)}`} (heure du Cameroun, UTC+1)</dd></div>
-          <div><dt>Format</dt><dd>{d.format}{d.place && `, ${d.place}`}</dd></div>
+          <div><dt>Date</dt><dd>{formatDate(d.start, lang)}</dd></div>
+          <div><dt>{t('Heure', 'Time')}</dt><dd>{formatTime(d.start, lang)}{d.end && ` ${t('à', 'to')} ${formatTime(d.end, lang)}`} {t('(heure du Cameroun, UTC+1)', '(Cameroon time, UTC+1)')}</dd></div>
+          <div><dt>Format</dt><dd>{fmt}{d.place && `, ${d.place}`}</dd></div>
         </dl>
         <p class="actions">
-          {!isPast && d.registration && <a class="btn btn--solid" href={d.registration} target="_blank" rel="noopener">S’inscrire</a>}
-          {!isPast && <a class="btn btn--line" href={`/evenements/${entry.id}.ics`}>Ajouter à mon agenda</a>}
-          {isPast && d.recording && <a class="btn btn--solid" href={d.recording} target="_blank" rel="noopener">Voir le replay</a>}
+          {!isPast && d.registration && <a class="btn btn--solid" href={d.registration} target="_blank" rel="noopener">{t('S’inscrire', 'Register')}</a>}
+          {!isPast && <a class="btn btn--line" href={`/evenements/${entry.id}.ics`}>{t('Ajouter à mon agenda', 'Add to my calendar')}</a>}
+          {isPast && d.recording && <a class="btn btn--solid" href={d.recording} target="_blank" rel="noopener">{t('Voir le replay', 'Watch the replay')}</a>}
         </p>
       </div>
       <div class="wrap cover"><Cover topic={d.topic} color={d.color} image={d.image} alt={d.imageAlt} size="lg" eager /></div>
     </header>
     <div class="wrap narrow">
       <p class="standfirst">{d.summary}</p>
-      {d.speakers.length > 0 && (<><h2>Intervenants</h2><ul class="speakers">{d.speakers.map((s) => <li>{s}</li>)}</ul></>)}
+      {d.speakers.length > 0 && (<><h2>{t('Intervenants', 'Speakers')}</h2><ul class="speakers">{d.speakers.map((s) => <li>{s}</li>)}</ul></>)}
       <div class="prose"><Content /></div>
     </div>
   </article>

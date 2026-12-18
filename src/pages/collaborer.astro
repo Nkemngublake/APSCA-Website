@@ -1,44 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { site, services } from '../data/site';
+import { dataFor } from '../data/site';
+import { langOf, tr, u } from '../i18n';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const { site, services } = dataFor(lang);
+const labels = {
+  subject: t('Demande de collaboration', 'Collaboration request'),
+  name: t('Nom', 'Name'), org: t('Organisation', 'Organisation'), email: 'Email', phone: t('Téléphone', 'Phone'), type: t('Type de demande', 'Type of request'),
+};
 ---
-<Base title="Collaborer avec APSCA" description="Demander l’appui d’APSCA : consultance, recherche, suivi-évaluation, mise en œuvre de projets de santé, partenariats.">
-  <PageHead title="Collaborer avec nous" intro="Institutions, bailleurs, ONG, chercheurs, organisations communautaires : dites-nous ce dont vous avez besoin, nous revenons vers vous rapidement." />
+<Base title={t('Collaborer avec APSCA', 'Work with APSCA')} description={t('Demander l’appui d’APSCA : consultance, recherche, suivi-évaluation, mise en œuvre de projets de santé, partenariats.', 'Request APSCA’s support: consultancy, research, monitoring and evaluation, implementation of health projects, partnerships.')}>
+  <PageHead title={t('Collaborer avec nous', 'Work with us')} intro={t('Institutions, bailleurs, ONG, chercheurs, organisations communautaires : dites-nous ce dont vous avez besoin, nous revenons vers vous rapidement.', 'Institutions, donors, NGOs, researchers, community organisations: tell us what you need and we will get back to you quickly.')} />
   <section class="section">
     <div class="wrap two">
       <form id="collab" class="form" novalidate>
         <div class="row">
-          <label>Nom et prénom<input name="nom" autocomplete="name" required /></label>
-          <label>Organisation<input name="organisation" autocomplete="organization" /></label>
+          <label>{t('Nom et prénom', 'Full name')}<input name="nom" autocomplete="name" required /></label>
+          <label>{t('Organisation', 'Organisation')}<input name="organisation" autocomplete="organization" /></label>
         </div>
         <div class="row">
           <label>Email<input name="email" type="email" autocomplete="email" required /></label>
-          <label>Téléphone (facultatif)<input name="telephone" type="tel" autocomplete="tel" /></label>
+          <label>{t('Téléphone (facultatif)', 'Phone (optional)')}<input name="telephone" type="tel" autocomplete="tel" /></label>
         </div>
-        <label>Type de demande
+        <label>{t('Type de demande', 'Type of request')}
           <select name="type" required>
-            <option value="">Choisir</option>
+            <option value="">{t('Choisir', 'Choose')}</option>
             {services.map((s) => <option>{s.title}</option>)}
-            <option>Partenariat de mise en œuvre</option>
-            <option>Demande des médias</option>
-            <option>Autre</option>
+            <option>{t('Partenariat de mise en œuvre', 'Implementation partnership')}</option>
+            <option>{t('Demande des médias', 'Media request')}</option>
+            <option>{t('Autre', 'Other')}</option>
           </select>
         </label>
-        <label>Votre besoin<textarea name="message" rows="6" required placeholder="Contexte, zone géographique, calendrier, budget indicatif si vous le connaissez"></textarea></label>
-        <p class="error" role="alert" hidden>Merci de remplir votre nom, votre email, le type de demande et votre besoin.</p>
-        <button class="btn btn--solid" type="submit">Envoyer ma demande</button>
+        <label>{t('Votre besoin', 'Your need')}<textarea name="message" rows="6" required placeholder={t('Contexte, zone géographique, calendrier, budget indicatif si vous le connaissez', 'Context, geographic area, timeline, indicative budget if you know it')}></textarea></label>
+        <p class="error" role="alert" hidden>{t('Merci de remplir votre nom, votre email, le type de demande et votre besoin.', 'Please fill in your name, your email, the type of request and your need.')}</p>
+        <button class="btn btn--solid" type="submit">{t('Envoyer ma demande', 'Send my request')}</button>
       </form>
       <aside class="side">
-        <h2>Écrire directement</h2>
-        <p><a href={`mailto:${site.email}?subject=${encodeURIComponent('Demande de collaboration')}`}>{site.email}</a></p>
-        <h2>Ce que nous proposons</h2>
-        <ul>{services.map((s) => <li><a href={`/expertise#${s.slug}`}>{s.title}</a></li>)}</ul>
+        <h2>{t('Écrire directement', 'Write to us directly')}</h2>
+        <p><a href={`mailto:${site.email}?subject=${encodeURIComponent(labels.subject)}`}>{site.email}</a></p>
+        <h2>{t('Ce que nous proposons', 'What we offer')}</h2>
+        <ul>{services.map((s) => <li><a href={u(`/expertise#${s.slug}`, lang)}>{s.title}</a></li>)}</ul>
       </aside>
     </div>
   </section>
 </Base>
-<script define:vars={{ email: site.email }}>
+<script define:vars={{ email: site.email, labels }}>
   const form = document.getElementById('collab');
   const err = form.querySelector('.error');
   form.addEventListener('submit', (e) => {
@@ -46,13 +54,13 @@ import { site, services } from '../data/site';
     const d = new FormData(form);
     if (!d.get('nom') || !d.get('email') || !d.get('type') || !d.get('message')) { err.hidden = false; return; }
     err.hidden = true;
-    const subject = `Demande de collaboration : ${d.get('type')}`;
+    const subject = `${labels.subject} : ${d.get('type')}`;
     const body = [
-      `Nom : ${d.get('nom')}`,
-      `Organisation : ${d.get('organisation') || ''}`,
-      `Email : ${d.get('email')}`,
-      `Téléphone : ${d.get('telephone') || ''}`,
-      `Type de demande : ${d.get('type')}`,
+      `${labels.name} : ${d.get('nom')}`,
+      `${labels.org} : ${d.get('organisation') || ''}`,
+      `${labels.email} : ${d.get('email')}`,
+      `${labels.phone} : ${d.get('telephone') || ''}`,
+      `${labels.type} : ${d.get('type')}`,
       '',
       d.get('message'),
     ].join('\n');

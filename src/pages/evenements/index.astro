@@ -5,24 +5,27 @@ import EventRow from '../../components/EventRow.astro';
 import Social from '../../components/Social.astro';
 import { events } from '../../lib/content';
 import { site } from '../../data/site';
+import { langOf, tr, u } from '../../i18n';
+const lang = langOf(Astro.url);
+const t = tr(lang);
 const { upcoming, past } = await events();
-const subject = encodeURIComponent('Recevoir les invitations aux webinaires APSCA');
+const subject = encodeURIComponent(t('Recevoir les invitations aux webinaires APSCA', 'Receive invitations to APSCA webinars'));
 ---
-<Base title="Événements et webinaires" description="Webinaires, ateliers et rencontres organisés par APSCA et ses partenaires.">
-  <PageHead title="Événements et webinaires" intro="Webinaires, ateliers de formation et rencontres sur la santé publique, ouverts aux professionnels, aux partenaires et aux communautés." />
+<Base title={t('Événements et webinaires', 'Events and webinars')} description={t('Webinaires, ateliers et rencontres organisés par APSCA et ses partenaires.', 'Webinars, workshops and meetings organised by APSCA and its partners.')}>
+  <PageHead title={t('Événements et webinaires', 'Events and webinars')} intro={t('Webinaires, ateliers de formation et rencontres sur la santé publique, ouverts aux professionnels, aux partenaires et aux communautés.', 'Webinars, training workshops and public health meetings, open to professionals, partners and communities.')} />
   <section class="section">
     <div class="wrap">
-      <h2>À venir</h2>
+      <h2>{t('À venir', 'Upcoming')}</h2>
       {upcoming.length ? upcoming.map((e) => <EventRow entry={e} />) : (
         <div class="empty">
-          <p><strong>Aucun événement n’est programmé pour le moment.</strong></p>
-          <p>Nos prochains webinaires seront annoncés ici et sur nos réseaux sociaux. Vous pouvez aussi demander à recevoir les invitations par email.</p>
-          <p class="actions"><a class="btn btn--solid" href={`mailto:${site.email}?subject=${subject}`}>Recevoir les invitations</a></p>
+          <p><strong>{t('Aucun événement n’est programmé pour le moment.', 'No events are scheduled at the moment.')}</strong></p>
+          <p>{t('Nos prochains webinaires seront annoncés ici et sur nos réseaux sociaux. Vous pouvez aussi demander à recevoir les invitations par email.', 'Our next webinars will be announced here and on our social media. You can also ask to receive the invitations by email.')}</p>
+          <p class="actions"><a class="btn btn--solid" href={`mailto:${site.email}?subject=${subject}`}>{t('Recevoir les invitations', 'Get the invitations')}</a></p>
           <Social />
         </div>
       )}
       {past.length > 0 && (<>
-        <h2 class="past-title">Événements passés</h2>
+        <h2 class="past-title">{t('Événements passés', 'Past events')}</h2>
         {past.map((e) => <EventRow entry={e} past />)}
       </>)}
     </div>
@@ -30,10 +33,10 @@ const subject = encodeURIComponent('Recevoir les invitations aux webinaires APSC
   <section class="section section--mist">
     <div class="wrap two">
       <div>
-        <h2>Organiser un webinaire avec APSCA</h2>
-        <p class="lead">Vous souhaitez partager les résultats d’un projet, former des équipes à distance ou animer un débat sur une question de santé publique ? Nous pouvons co-organiser l’événement avec vous.</p>
+        <h2>{t('Organiser un webinaire avec APSCA', 'Host a webinar with APSCA')}</h2>
+        <p class="lead">{t('Vous souhaitez partager les résultats d’un projet, former des équipes à distance ou animer un débat sur une question de santé publique ? Nous pouvons co-organiser l’événement avec vous.', 'Would you like to share a project’s results, train teams remotely or lead a debate on a public health issue? We can co-organise the event with you.')}</p>
       </div>
-      <p><a class="btn btn--solid" href="/collaborer">Proposer un événement</a></p>
+      <p><a class="btn btn--solid" href={u('/collaborer', lang)}>{t('Proposer un événement', 'Propose an event')}</a></p>
     </div>
   </section>
 </Base>

@@ -37,4 +37,7 @@ export const collections = {
   evenements: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/evenements' }), schema: evenement }),
   actualites: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/actualites' }), schema: article }),
   conseils: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/conseils' }), schema: article }),
+  // English versions: same file name as the French one, so the two pages link to each other.
+  actualitesEn: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/en/actualites' }), schema: article }),
+  conseilsEn: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/en/conseils' }), schema: article }),
 };

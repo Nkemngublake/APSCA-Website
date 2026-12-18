@@ -109,3 +109,101 @@ export const services = [
 ];
 
 export const themes = ['VIH et hépatites', 'Tuberculose', 'Paludisme', 'Santé de la mère et de l’enfant', 'Vaccination', 'Choléra et urgences sanitaires', 'Couverture Santé Universelle', 'Santé des adolescents'];
+
+// ---------------------------------------------------------------------------
+// English versions of the same data. Keep both languages in step.
+export const siteEn = {
+  ...site,
+  fullName: 'Action for Health Promotion in Cameroon',
+  tagline: 'Together for the health of our communities',
+  city: 'Yaoundé, Cameroon',
+};
+
+export const antennesEn = [
+  { region: 'Centre', city: 'Yaoundé', note: 'Head office' },
+  { region: 'Adamawa', city: 'Ngaoundéré' },
+  { region: 'North', city: 'Garoua' },
+  { region: 'Far North', city: 'Maroua' },
+];
+
+export const menuEn = [
+  { label: 'Who we are', href: '/a-propos', intro: 'A Cameroonian NGO and a consortium of public health consultants.', links: [
+    { href: '/a-propos', label: 'Our mission' },
+    { href: '/a-propos#objectifs', label: 'Our strategic objectives' },
+    { href: '/projets', label: 'Our projects' },
+    { href: '/nous-rejoindre', label: 'Careers' },
+    { href: '/contact', label: 'Contact' },
+  ] },
+  { label: 'Our expertise', href: '/expertise', intro: 'Project management, implementation, compliance, monitoring and evaluation, research.', links: 'services' },
+  { label: 'Health', href: '/conseils-sante', intro: 'Clear advice to protect your health and your family’s.', links: [
+    { href: '/conseils-sante', label: 'All health tips' },
+  ], fromConseils: true },
+  { label: 'Newsroom', href: '/actualites', intro: 'Our activities, events and webinars.', links: [
+    { href: '/actualites', label: 'News' },
+    { href: '/evenements', label: 'Events and webinars' },
+    { href: '/rss.xml', label: 'RSS feed' },
+  ] },
+];
+
+export const domainesEn = [
+  { title: 'Strengthen health systems', text: 'Consolidate health facilities and community systems so they hold up in a crisis.' },
+  { title: 'Promote public health', text: 'Make essential services known and accessible: HIV, tuberculosis, malaria, maternal and child health.' },
+  { title: 'Provide technical expertise', text: 'Support the development of strategic tools and the management of health data.' },
+  { title: 'Manage health projects', text: 'Design, implement and evaluate public health programmes that serve communities.' },
+  { title: 'Build capacity', text: 'Train, mentor and supervise health workers and community health workers.' },
+  { title: 'Build partnerships', text: 'Work with public institutions, technical and financial partners and civil society.' },
+  { title: 'Engage communities', text: 'Ensure communities take an active and inclusive part in the decisions that affect their health.' },
+];
+
+export const projetsEn = [
+  {
+    ...projets[0],
+    title: 'Community-led monitoring, C19RM RSS project',
+    period: 'May to December 2025',
+    domain: 'Community-led monitoring',
+    imageAlt: 'A community surveyor collects a patient’s feedback at the entrance of a health centre',
+    photo: { ...projets[0].photo!, alt: 'Participants of the C19RM project together', caption: 'The C19RM project teams.' },
+    text: 'Under the COVID-19 Response Mechanism (C19RM), APSCA led a community-led monitoring component in the Odza, Biyem-Assi and Efoulan health districts. Patients’ feedback on the quality of care was collected to identify bottlenecks and advocate for improvements.',
+  },
+  {
+    ...projets[1],
+    title: 'Capacity building for community health workers',
+    period: '2024 to 2025',
+    domain: 'Capacity building',
+    imageAlt: 'Community health workers practise measuring mid-upper arm circumference during a training session',
+    text: 'Training of community health workers in primary health care: integrated management of childhood illness, nutrition monitoring, disease surveillance and data collection, with mentoring and supportive supervision.',
+  },
+  {
+    ...projets[2],
+    title: 'HIV/AIDS awareness',
+    period: '2023',
+    domain: 'Public health',
+    imageAlt: 'A health educator leads an HIV awareness session for a group of adults',
+    text: 'Awareness sessions on HIV prevention, fighting stigma and referral to voluntary testing.',
+  },
+  {
+    ...projets[3],
+    title: 'Fighting tuberculosis',
+    period: '2022',
+    domain: 'Public health',
+    imageAlt: 'A community health worker supports a patient on tuberculosis treatment',
+    text: 'Support for active case finding and follow-up of patients on treatment, helping them stay on treatment until the end.',
+  },
+];
+
+export const servicesEn = [
+  { slug: 'gestion-de-projets', title: 'Project management', text: 'Planning, budgeting, steering and coordinating health projects, from proposal writing to close-out.', items: ['Project design and proposal writing', 'Work plans, budgets and timelines', 'Coordination of partners and field teams', 'Technical and financial reporting to donors'] },
+  { slug: 'mise-en-oeuvre', title: 'Programme implementation', text: 'Rolling out community and facility-based interventions, hand in hand with health districts.', items: ['Awareness and community mobilisation', 'Demand creation for testing, vaccination and care', 'Support to community health workers', 'Community-led monitoring'] },
+  { slug: 'conformite', title: 'Compliance and grant management', text: 'Meeting donor requirements and national procedures, for transparent and auditable projects.', items: ['Administrative and financial procedures', 'Audit and spot-check readiness', 'Risk and sub-grant management', 'Data protection and consent'] },
+  { slug: 'suivi-evaluation', title: 'Monitoring and evaluation', text: 'Reliable data to steer programmes and report on results.', items: ['M&E frameworks and indicators', 'Data quality and reconciliation', 'Health information systems and dashboards', 'Mid-term and final evaluations'] },
+  { slug: 'recherche', title: 'Research', text: 'Rigorous studies to understand needs and measure what works.', items: ['Operational and implementation research', 'Quantitative surveys and statistical analysis', 'Qualitative studies: interviews, focus groups', 'Epidemiological analysis and scientific writing'] },
+  { slug: 'renforcement-des-capacites', title: 'Capacity building', text: 'Hands-on training, mentoring and supportive supervision for health workers and organisations.', items: ['Training of community health workers', 'Training in data management and analysis', 'Mentoring and supportive supervision', 'Organisational support to local associations'] },
+  { slug: 'communication', title: 'Health communication', text: 'Clear, accurate messages adapted to local cultures and languages.', items: ['Social and behaviour change communication', 'Content for social media and radio', 'Messages in French, English and local languages', 'Countering rumours and misinformation'] },
+];
+
+export const themesEn = ['HIV and hepatitis', 'Tuberculosis', 'Malaria', 'Maternal and child health', 'Vaccination', 'Cholera and health emergencies', 'Universal Health Coverage', 'Adolescent health'];
+
+/** All site data in one language. */
+export const dataFor = (lang: 'fr' | 'en') => lang === 'en'
+  ? { site: siteEn, antennes: antennesEn, menu: menuEn, domaines: domainesEn, projets: projetsEn, services: servicesEn, themes: themesEn }
+  : { site, antennes, menu, domaines, projets, services, themes };

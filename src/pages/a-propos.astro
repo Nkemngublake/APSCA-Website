@@ -1,42 +1,60 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { domaines, antennes } from '../data/site';
+import { dataFor } from '../data/site';
+import { langOf, tr, u } from '../i18n';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const { domaines, antennes } = dataFor(lang);
+const regFr: Record<string, string> = { Centre: 'du Centre', Adamaoua: 'de l’Adamaoua', Nord: 'du Nord', 'Extrême-Nord': 'de l’Extrême-Nord' };
+const regionLabel = (r: string) => lang === 'en' ? `${r} Region` : `Région ${regFr[r] ?? r}`;
 ---
-<Base title="À propos" description="Qui est APSCA, Action pour la Promotion de la Santé au Cameroun : mission, valeurs et domaines d’action.">
-  <PageHead title="Une ONG camerounaise au service de la santé des communautés" />
+<Base title={t('À propos', 'About us')} description={t('Qui est APSCA, Action pour la Promotion de la Santé au Cameroun : mission, valeurs et domaines d’action.', 'Who APSCA is, Action for Health Promotion in Cameroon: mission, values and areas of work.')}>
+  <PageHead title={t('Une ONG camerounaise au service de la santé des communautés', 'A Cameroonian NGO serving the health of communities')} />
   <section class="section">
     <div class="wrap two">
       <div class="prose">
-        <h2>Notre mission</h2>
-        <p><strong>APSCA</strong> (Action pour la Promotion de la Santé au Cameroun) est une organisation non gouvernementale apolitique, laïque et à but non lucratif. Son siège est à Yaoundé, et elle dispose d’antennes régionales dans le Centre, l’Adamaoua, le Nord et l’Extrême-Nord.</p>
-        <p>APSCA est aussi un consortium de consultants et d’experts en santé publique. Nous mettons notre expérience au service des institutions, des bailleurs, des ONG et des chercheurs : gestion et mise en œuvre de projets, conformité, suivi-évaluation, recherche et renforcement des capacités. <a href="/expertise">Découvrir notre expertise</a>.</p>
-        <p>Notre mission est d’appuyer les politiques de santé publique du Gouvernement camerounais. Nous travaillons à améliorer durablement la santé des populations et le bien-être des communautés, avec des interventions ciblées et fondées sur des données probantes.</p>
-        <h2>Notre manière de travailler</h2>
-        <ul>
-          <li><strong>Au plus près des communautés.</strong> Nous parlons avec les familles, les leaders communautaires et les jeunes, dans leurs langues et dans le respect de leur culture.</li>
-          <li><strong>Avec les autorités sanitaires.</strong> Nos actions s’inscrivent dans les priorités du Ministère de la Santé Publique et des délégations régionales.</li>
-          <li><strong>Sur des informations fiables.</strong> Nos messages suivent les recommandations de l’OMS et du Ministère de la Santé Publique.</li>
-        </ul>
+        <h2>{t('Notre mission', 'Our mission')}</h2>
+        {lang === 'en' ? (<>
+          <p><strong>APSCA</strong> (Action pour la Promotion de la Santé au Cameroun, or Action for Health Promotion in Cameroon) is a non-partisan, secular, non-profit non-governmental organisation. Its head office is in Yaoundé, and it has regional offices in the Centre, Adamawa, North and Far North regions.</p>
+          <p>APSCA is also a consortium of public health consultants and experts. We put our experience at the service of institutions, donors, NGOs and researchers: project management and implementation, compliance, monitoring and evaluation, research and capacity building. <a href={u('/expertise', lang)}>Discover our expertise</a>.</p>
+          <p>Our mission is to support the public health policies of the Government of Cameroon. We work to improve people’s health and the well-being of communities in a lasting way, through targeted, evidence-based interventions.</p>
+          <h2>How we work</h2>
+          <ul>
+            <li><strong>Close to communities.</strong> We talk with families, community leaders and young people, in their languages and with respect for their culture.</li>
+            <li><strong>With the health authorities.</strong> Our work follows the priorities of the Ministry of Public Health and its regional delegations.</li>
+            <li><strong>On reliable information.</strong> Our messages follow the recommendations of the WHO and the Ministry of Public Health.</li>
+          </ul>
+        </>) : (<>
+          <p><strong>APSCA</strong> (Action pour la Promotion de la Santé au Cameroun) est une organisation non gouvernementale apolitique, laïque et à but non lucratif. Son siège est à Yaoundé, et elle dispose d’antennes régionales dans le Centre, l’Adamaoua, le Nord et l’Extrême-Nord.</p>
+          <p>APSCA est aussi un consortium de consultants et d’experts en santé publique. Nous mettons notre expérience au service des institutions, des bailleurs, des ONG et des chercheurs : gestion et mise en œuvre de projets, conformité, suivi-évaluation, recherche et renforcement des capacités. <a href="/expertise">Découvrir notre expertise</a>.</p>
+          <p>Notre mission est d’appuyer les politiques de santé publique du Gouvernement camerounais. Nous travaillons à améliorer durablement la santé des populations et le bien-être des communautés, avec des interventions ciblées et fondées sur des données probantes.</p>
+          <h2>Notre manière de travailler</h2>
+          <ul>
+            <li><strong>Au plus près des communautés.</strong> Nous parlons avec les familles, les leaders communautaires et les jeunes, dans leurs langues et dans le respect de leur culture.</li>
+            <li><strong>Avec les autorités sanitaires.</strong> Nos actions s’inscrivent dans les priorités du Ministère de la Santé Publique et des délégations régionales.</li>
+            <li><strong>Sur des informations fiables.</strong> Nos messages suivent les recommandations de l’OMS et du Ministère de la Santé Publique.</li>
+          </ul>
+        </>)}
       </div>
       <figure class="photo">
-        <img src="/images/actualites/equipes-terrain-06.webp" alt="Trois membres de l’équipe APSCA devant la banderole de l’association, au siège d’Odza" width="810" height="1080" loading="lazy" />
-        <figcaption>L’équipe APSCA au siège d’Odza, à Yaoundé.</figcaption>
+        <img src="/images/actualites/equipes-terrain-06.webp" alt={t('Trois membres de l’équipe APSCA devant la banderole de l’association, au siège d’Odza', 'Three members of the APSCA team in front of the organisation’s banner, at the Odza head office')} width="810" height="1080" loading="lazy" />
+        <figcaption>{t('L’équipe APSCA au siège d’Odza, à Yaoundé.', 'The APSCA team at the Odza head office, Yaoundé.')}</figcaption>
       </figure>
     </div>
   </section>
   <section class="section section--mist" id="ou-nous-travaillons">
     <div class="wrap">
-      <h2>Où nous travaillons</h2>
-      <p class="lead">Nos équipes interviennent dans quatre régions, en lien avec les délégations régionales de la santé publique et les districts de santé.</p>
+      <h2>{t('Où nous travaillons', 'Where we work')}</h2>
+      <p class="lead">{t('Nos équipes interviennent dans quatre régions, en lien avec les délégations régionales de la santé publique et les districts de santé.', 'Our teams work in four regions, together with the regional delegations of public health and the health districts.')}</p>
       <ul class="offices">
-        {antennes.map((a) => <li><span class="reg">Région {a.region === 'Adamaoua' ? 'de l’Adamaoua' : a.region === 'Extrême-Nord' ? 'de l’Extrême-Nord' : a.region === 'Centre' ? 'du Centre' : 'du Nord'}</span><span class="city">{a.city}</span><span class="note">{a.note ?? 'Antenne régionale'}</span></li>)}
+        {antennes.map((a) => <li><span class="reg">{regionLabel(a.region)}</span><span class="city">{a.city}</span><span class="note">{a.note ?? t('Antenne régionale', 'Regional office')}</span></li>)}
       </ul>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
-      <h2 id="objectifs">Nos objectifs stratégiques</h2>
+      <h2 id="objectifs">{t('Nos objectifs stratégiques', 'Our strategic objectives')}</h2>
       <ul class="obj">
         {domaines.map((d) => <li><h3>{d.title}</h3><p>{d.text}</p></li>)}
       </ul>

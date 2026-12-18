@@ -1,16 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { services, themes } from '../data/site';
+import { dataFor } from '../data/site';
+import { langOf, tr, u } from '../i18n';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const { services, themes } = dataFor(lang);
 ---
-<Base title="Expertise et consultance" description="APSCA réunit un consortium de consultants en santé publique : gestion de projets, mise en œuvre, conformité, suivi-évaluation, recherche et formation.">
-  <PageHead title="Notre expertise" intro="APSCA réunit un consortium de consultants et d’experts en santé publique. Nous accompagnons institutions, bailleurs, ONG et organisations communautaires, de la conception d’un projet à l’évaluation de ses résultats.">
-    <p class="head-cta"><a class="btn btn--solid" href="/collaborer">Demander notre appui</a></p>
+<Base title={t('Expertise et consultance', 'Expertise and consultancy')} description={t('APSCA réunit un consortium de consultants en santé publique : gestion de projets, mise en œuvre, conformité, suivi-évaluation, recherche et formation.', 'APSCA brings together a consortium of public health consultants: project management, implementation, compliance, monitoring and evaluation, research and training.')}>
+  <PageHead title={t('Notre expertise', 'Our expertise')} intro={t('APSCA réunit un consortium de consultants et d’experts en santé publique. Nous accompagnons institutions, bailleurs, ONG et organisations communautaires, de la conception d’un projet à l’évaluation de ses résultats.', 'APSCA brings together a consortium of public health consultants and experts. We support institutions, donors, NGOs and community organisations, from designing a project to evaluating its results.')}>
+    <p class="head-cta"><a class="btn btn--solid" href={u('/collaborer', lang)}>{t('Demander notre appui', 'Request our support')}</a></p>
   </PageHead>
 
   <section class="section">
     <div class="wrap">
-      <h2 class="visually-hidden">Nos services</h2>
+      <h2 class="visually-hidden">{t('Nos services', 'Our services')}</h2>
       <div class="services">
         {services.map((s) => (
           <article id={s.slug} class="service">
@@ -26,23 +30,23 @@ import { services, themes } from '../data/site';
   <section class="section section--mist">
     <div class="wrap two">
       <div>
-        <h2>Nos thématiques</h2>
-        <p class="lead">Les domaines de santé publique sur lesquels nos équipes et nos consultants interviennent.</p>
+        <h2>{t('Nos thématiques', 'Our themes')}</h2>
+        <p class="lead">{t('Les domaines de santé publique sur lesquels nos équipes et nos consultants interviennent.', 'The public health areas our teams and consultants work on.')}</p>
       </div>
-      <ul class="themes">{themes.map((t) => <li>{t}</li>)}</ul>
+      <ul class="themes">{themes.map((th) => <li>{th}</li>)}</ul>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>Comment nous travaillons avec vous</h2>
+      <h2>{t('Comment nous travaillons avec vous', 'How we work with you')}</h2>
       <ol class="steps">
-        <li><h3>Échange</h3><p>Vous nous présentez votre besoin : appui ponctuel, mission de consultance, étude ou partenariat de mise en œuvre.</p></li>
-        <li><h3>Proposition</h3><p>Nous constituons l’équipe adaptée et vous envoyons une note technique et financière.</p></li>
-        <li><h3>Réalisation</h3><p>Nous menons la mission avec des points d’étape réguliers et une attention constante à la qualité des données.</p></li>
-        <li><h3>Restitution</h3><p>Livrables, rapport et recommandations utilisables, partagés avec les acteurs concernés.</p></li>
+        <li><h3>{t('Échange', 'Conversation')}</h3><p>{t('Vous nous présentez votre besoin : appui ponctuel, mission de consultance, étude ou partenariat de mise en œuvre.', 'You tell us what you need: one-off support, a consultancy assignment, a study or an implementation partnership.')}</p></li>
+        <li><h3>{t('Proposition', 'Proposal')}</h3><p>{t('Nous constituons l’équipe adaptée et vous envoyons une note technique et financière.', 'We put together the right team and send you a technical and financial proposal.')}</p></li>
+        <li><h3>{t('Réalisation', 'Delivery')}</h3><p>{t('Nous menons la mission avec des points d’étape réguliers et une attention constante à la qualité des données.', 'We carry out the assignment with regular check-ins and constant attention to data quality.')}</p></li>
+        <li><h3>{t('Restitution', 'Handover')}</h3><p>{t('Livrables, rapport et recommandations utilisables, partagés avec les acteurs concernés.', 'Deliverables, a report and practical recommendations, shared with the stakeholders concerned.')}</p></li>
       </ol>
-      <p><a class="btn btn--solid" href="/collaborer">Nous proposer une collaboration</a></p>
+      <p><a class="btn btn--solid" href={u('/collaborer', lang)}>{t('Nous proposer une collaboration', 'Propose a collaboration')}</a></p>
     </div>
   </section>
 </Base>

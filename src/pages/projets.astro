@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { projets } from '../data/site';
+import { dataFor } from '../data/site';
+import { langOf, tr } from '../i18n';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const { projets } = dataFor(lang);
 ---
-<Base title="Projets" description="Les projets de santé publique conduits par APSCA au Cameroun.">
-  <PageHead title="Nos projets" intro="Quelques interventions conduites par APSCA avec ses partenaires. Pour un appui technique ou une collaboration, consultez notre expertise." />
+<Base title={t('Projets', 'Projects')} description={t('Les projets de santé publique conduits par APSCA au Cameroun.', 'Public health projects led by APSCA in Cameroon.')}>
+  <PageHead title={t('Nos projets', 'Our projects')} intro={t('Quelques interventions conduites par APSCA avec ses partenaires. Pour un appui technique ou une collaboration, consultez notre expertise.', 'Some of the work APSCA has carried out with its partners. For technical support or a collaboration, see our expertise.')} />
   <section class="section">
     <div class="wrap">
       {projets.map((p) => (

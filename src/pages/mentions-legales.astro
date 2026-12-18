@@ -2,17 +2,20 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { site } from '../data/site';
+import { langOf, tr } from '../i18n';
+const lang = langOf(Astro.url);
+const t = tr(lang);
 ---
-<Base title="Mentions légales">
-  <PageHead title="Mentions légales" />
+<Base title={t('Mentions légales', 'Legal notice')}>
+  <PageHead title={t('Mentions légales', 'Legal notice')} />
   <section class="section"><div class="wrap prose">
-    <h2>Éditeur du site</h2>
-    <p>APSCA, Action pour la Promotion de la Santé au Cameroun. Organisation non gouvernementale apolitique, laïque et à but non lucratif. Siège : Yaoundé, Cameroun. Antennes régionales : Ngaoundéré (Adamaoua), Garoua (Nord), Maroua (Extrême-Nord).</p>
+    <h2>{t('Éditeur du site', 'Publisher')}</h2>
+    <p>{t('APSCA, Action pour la Promotion de la Santé au Cameroun. Organisation non gouvernementale apolitique, laïque et à but non lucratif. Siège : Yaoundé, Cameroun. Antennes régionales : Ngaoundéré (Adamaoua), Garoua (Nord), Maroua (Extrême-Nord).', 'APSCA, Action pour la Promotion de la Santé au Cameroun (Action for Health Promotion in Cameroon). A non-partisan, secular, non-profit non-governmental organisation. Head office: Yaoundé, Cameroon. Regional offices: Ngaoundéré (Adamawa), Garoua (North), Maroua (Far North).')}</p>
     <p>Contact : <a href={`mailto:${site.email}`}>{site.email}</a></p>
-    <h2>Hébergement</h2>
-    <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
-    <h2>Contenus</h2>
-    <p>Les textes et photos de ce site appartiennent à APSCA, sauf mention contraire. Les conseils santé sont donnés à titre d’information et ne remplacent pas une consultation médicale.</p>
-    <p>Pour demander le retrait d’une photo, écrivez-nous.</p>
+    <h2>{t('Hébergement', 'Hosting')}</h2>
+    <p>{t('Netlify, Inc., San Francisco, Californie, États-Unis.', 'Netlify, Inc., San Francisco, California, United States.')}</p>
+    <h2>{t('Contenus', 'Content')}</h2>
+    <p>{t('Les textes et photos de ce site appartiennent à APSCA, sauf mention contraire. Les conseils santé sont donnés à titre d’information et ne remplacent pas une consultation médicale.', 'The texts and photos on this site belong to APSCA unless stated otherwise. Health tips are for information only and do not replace a medical consultation.')}</p>
+    <p>{t('Pour demander le retrait d’une photo, écrivez-nous.', 'To ask for a photo to be removed, write to us.')}</p>
   </div></section>
 </Base>

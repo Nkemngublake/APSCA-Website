@@ -3,11 +3,14 @@ import Base from './Base.astro';
 import Cover from '../components/Cover.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import Social from '../components/Social.astro';
-import { formatDate, kindPath, kindLabel, type Kind } from '../lib/content';
+import { formatDate, pathFor, labelFor, type Kind } from '../lib/content';
+import { langOf, tr } from '../i18n';
 interface Props { kind: Kind; entry: any; related: any[]; }
 const { kind, entry, related } = Astro.props;
 const d = entry.data;
-const backLabel = kind === 'actualites' ? 'Toutes les actualités' : 'Tous les conseils santé';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const backLabel = kind === 'actualites' ? t('Toutes les actualités', 'All news') : t('Tous les conseils santé', 'All health tips');
 const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 <Base title={d.title} description={d.summary} image={d.image ?? '/og-image.jpg'} type="article">
@@ -15,11 +18,11 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
   <article>
     <header class="art-head">
       <div class="wrap narrow">
-        <p class="crumb"><a href={kindPath[kind]}>{backLabel}</a></p>
+        <p class="crumb"><a href={pathFor(kind, lang)}>{backLabel}</a></p>
         <h1>{d.title}</h1>
         <p class="meta">
-          <span>{kindLabel[kind]}</span>
-          <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+          <span>{labelFor(kind, lang)}</span>
+          <time datetime={d.date.toISOString()}>{formatDate(d.date, lang)}</time>
           {d.place && <span>{d.place}</span>}
         </p>
       </div>
@@ -33,24 +36,24 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
       {d.gallery.length > 0 && (
         <section class="gallery" aria-labelledby="photos">
           <div class="gal-head">
-            <h2 id="photos">En images</h2>
-            <p>{d.gallery.length} photos</p>
+            <h2 id="photos">{t('En images', 'In pictures')}</h2>
+            <p>{d.gallery.length} {t('photos', 'photos')}</p>
           </div>
           <ul class:list={['gal-grid', `n${Math.min(d.gallery.length, 6)}`]}>
             {d.gallery.map((g: any, i: number) => (
-              <li><a href={g.src} class="media" data-index={i} aria-label={`Agrandir la photo ${i + 1} sur ${d.gallery.length}`}><img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="800" height="600" /></a></li>
+              <li><a href={g.src} class="media" data-index={i} aria-label={t(`Agrandir la photo ${i + 1} sur ${d.gallery.length}`, `Enlarge photo ${i + 1} of ${d.gallery.length}`)}><img src={g.src} alt={g.alt} loading="lazy" decoding="async" width="800" height="600" /></a></li>
             ))}
           </ul>
         </section>
       )}
       <aside class="share">
-        <p>Partager cet article</p>
+        <p>{t('Partager cet article', 'Share this article')}</p>
         <ul>
           <li><a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener">Facebook</a></li>
           <li><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`} target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href={`https://wa.me/?text=${encodeURIComponent(d.title + ' ' + shareUrl)}`} target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
-        <p class="follow">Suivez APSCA</p>
+        <p class="follow">{t('Suivez APSCA', 'Follow APSCA')}</p>
         <Social />
       </aside>
     </div>
@@ -58,26 +61,26 @@ const shareUrl = new URL(Astro.url.pathname, Astro.site).toString();
   {related.length > 0 && (
     <section class="section section--mist">
       <div class="wrap">
-        <h2>À lire aussi</h2>
+        <h2>{t('À lire aussi', 'Read also')}</h2>
         <div class="cards">
-          {related.map((r) => <ArticleCard href={`${kindPath[kind]}/${r.id}`} data={r.data} />)}
+          {related.map((r) => <ArticleCard href={`${pathFor(kind, lang)}/${r.id}`} data={r.data} />)}
         </div>
       </div>
     </section>
   )}
   {d.gallery.length > 0 && (
-    <dialog class="lb" aria-label="Galerie photo">
+    <dialog class="lb" aria-label={t('Galerie photo', 'Photo gallery')}>
       <div class="lb-bar">
         <p class="lb-count"><span class="lb-i">1</span> / {d.gallery.length}</p>
-        <button class="lb-close" type="button" aria-label="Fermer la galerie"><span aria-hidden="true"></span></button>
+        <button class="lb-close" type="button" aria-label={t('Fermer la galerie', 'Close the gallery')}><span aria-hidden="true"></span></button>
       </div>
       <div class="lb-track" tabindex="-1">
         {d.gallery.map((g: any) => (
           <figure class="lb-slide"><img src={g.src} alt={g.alt} loading="lazy" decoding="async" /><figcaption>{g.alt}</figcaption></figure>
         ))}
       </div>
-      <button class="lb-nav lb-prev" type="button" aria-label="Photo précédente"><span aria-hidden="true"></span></button>
-      <button class="lb-nav lb-next" type="button" aria-label="Photo suivante"><span aria-hidden="true"></span></button>
+      <button class="lb-nav lb-prev" type="button" aria-label={t('Photo précédente', 'Previous photo')}><span aria-hidden="true"></span></button>
+      <button class="lb-nav lb-next" type="button" aria-label={t('Photo suivante', 'Next photo')}><span aria-hidden="true"></span></button>
       <div class="lb-thumbs">
         {d.gallery.map((g: any, i: number) => (
           <button type="button" data-index={i} aria-label={`Photo ${i + 1}`}><img src={g.src} alt="" loading="lazy" /></button>

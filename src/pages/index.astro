@@ -3,11 +3,15 @@ import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
 import EventRow from '../components/EventRow.astro';
 import Social from '../components/Social.astro';
-import { site, services, antennes } from '../data/site';
-import { published, events, formatDate, kindPath, kindLabel } from '../lib/content';
+import { dataFor } from '../data/site';
+import { published, events, formatDate, pathFor, labelFor } from '../lib/content';
+import { langOf, tr, u } from '../i18n';
 
-const actus = await published('actualites');
-const conseils = await published('conseils');
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const { site, services, antennes } = dataFor(lang);
+const actus = await published('actualites', lang);
+const conseils = await published('conseils', lang);
 const { upcoming } = await events();
 const [une] = actus;
 const latest = [
@@ -17,44 +21,46 @@ const latest = [
   .filter((x) => x.e.id !== une?.id)
   .sort((a, b) => b.e.data.date.getTime() - a.e.data.date.getTime())
   .slice(0, 5);
-const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
+const heroTitle = t('Ensemble pour la santé de nos communautés.', 'Together for the health of our communities.');
+const subscribe = encodeURIComponent(t('Inscription aux actualités APSCA', 'Subscribe to APSCA news'));
+const invite = encodeURIComponent(t('Recevoir les invitations aux webinaires APSCA', 'Receive invitations to APSCA webinars'));
 ---
 <Base>
   <section class="hero" aria-labelledby="hero-title">
     <img class="hero-img" src="/images/hero-csu-garoua.webp" alt="" width="2000" height="836" fetchpriority="high" />
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <h1 id="hero-title" aria-label="Ensemble pour la santé de nos communautés.">{"Ensemble pour la santé de nos communautés.".split(" ").map((w, i) => <><span class="w" aria-hidden="true"><span style={`--i:${i}`}>{w}</span></span>{" "}</>)}</h1>
-      <p class="hero-lead">ONG camerounaise et consortium de consultants en santé publique, APSCA agit au plus près des familles et accompagne ses partenaires, de la conception d’un projet à l’évaluation de ses résultats.</p>
+      <h1 id="hero-title" aria-label={heroTitle}>{heroTitle.split(" ").map((w, i) => <><span class="w" aria-hidden="true"><span style={`--i:${i}`}>{w}</span></span>{" "}</>)}</h1>
+      <p class="hero-lead">{t('ONG camerounaise et consortium de consultants en santé publique, APSCA agit au plus près des familles et accompagne ses partenaires, de la conception d’un projet à l’évaluation de ses résultats.', 'A Cameroonian NGO and a consortium of public health consultants, APSCA works close to families and supports its partners, from designing a project to evaluating its results.')}</p>
       <div class="actions">
-        <a class="btn btn--white" href="/expertise">Notre expertise</a>
-        <a class="btn btn--light" href="/collaborer">Collaborer avec nous</a>
+        <a class="btn btn--white" href={u('/expertise', lang)}>{t('Notre expertise', 'Our expertise')}</a>
+        <a class="btn btn--light" href={u('/collaborer', lang)}>{t('Collaborer avec nous', 'Work with us')}</a>
       </div>
     </div>
-    <p class="credit wrap">Réunion de concertation des organisations de la société civile sur la Couverture Santé Universelle, Garoua, 3 novembre 2026.</p>
+    <p class="credit wrap">{t('Réunion de concertation des organisations de la société civile sur la Couverture Santé Universelle, Garoua, 3 novembre 2026.', 'Civil society consultation meeting on Universal Health Coverage, Garoua, 3 November 2026.')}</p>
   </section>
 
-  <section class="facts" aria-label="APSCA en bref">
+  <section class="facts" aria-label={t('APSCA en bref', 'APSCA at a glance')}>
     <div class="wrap facts-grid">
-      <p><strong>Apolitique, laïque, à but non lucratif</strong>Une organisation de la société civile camerounaise.</p>
-      <p><strong>Un consortium de consultants</strong>Gestion de projets, suivi-évaluation, recherche, conformité.</p>
-      <p><strong>Quatre régions</strong>Siège à Yaoundé, antennes à Ngaoundéré, Garoua et Maroua.</p>
+      <p><strong>{t('Apolitique, laïque, à but non lucratif', 'Non-partisan, secular, non-profit')}</strong>{t('Une organisation de la société civile camerounaise.', 'A Cameroonian civil society organisation.')}</p>
+      <p><strong>{t('Un consortium de consultants', 'A consortium of consultants')}</strong>{t('Gestion de projets, suivi-évaluation, recherche, conformité.', 'Project management, monitoring and evaluation, research, compliance.')}</p>
+      <p><strong>{t('Quatre régions', 'Four regions')}</strong>{t('Siège à Yaoundé, antennes à Ngaoundéré, Garoua et Maroua.', 'Head office in Yaoundé, regional offices in Ngaoundéré, Garoua and Maroua.')}</p>
     </div>
   </section>
 
   <section class="welcome" aria-labelledby="welcome-title">
     <div class="wrap welcome-grid">
       <figure class="welcome-photo">
-        <img src="/images/bienvenue-apsca.webp" width="1080" height="1440" loading="lazy" alt="Dr Jean Bosco Elat, Directeur d’APSCA, devant la banderole d’accueil de l’association" />
-        <figcaption><strong>Dr Jean Bosco Elat</strong>Directeur d’APSCA</figcaption>
+        <img src="/images/bienvenue-apsca.webp" width="1080" height="1440" loading="lazy" alt={t('Dr Jean Bosco Elat, Directeur d’APSCA, devant la banderole d’accueil de l’association', 'Dr Jean Bosco Elat, Director of APSCA, in front of the organisation’s welcome banner')} />
+        <figcaption><strong>Dr Jean Bosco Elat</strong>{t('Directeur d’APSCA', 'Director of APSCA')}</figcaption>
       </figure>
       <div class="welcome-text">
-        <h2 id="welcome-title">Bienvenue chez APSCA</h2>
-        <p class="lead">Depuis notre siège d’Odza, à Yaoundé, et nos antennes de Ngaoundéré, Garoua et Maroua, nous travaillons avec les communautés, les formations sanitaires et nos partenaires pour que chacun ait accès à l’information et aux services de santé.</p>
-        <p>Associations, institutions, bailleurs, chercheurs ou citoyens : notre porte est ouverte. Venez découvrir nos actions, partager vos idées ou construire un projet avec nous.</p>
+        <h2 id="welcome-title">{t('Bienvenue chez APSCA', 'Welcome to APSCA')}</h2>
+        <p class="lead">{t('Depuis notre siège d’Odza, à Yaoundé, et nos antennes de Ngaoundéré, Garoua et Maroua, nous travaillons avec les communautés, les formations sanitaires et nos partenaires pour que chacun ait accès à l’information et aux services de santé.', 'From our head office in Odza, Yaoundé, and our regional offices in Ngaoundéré, Garoua and Maroua, we work with communities, health facilities and our partners so that everyone has access to health information and services.')}</p>
+        <p>{t('Associations, institutions, bailleurs, chercheurs ou citoyens : notre porte est ouverte. Venez découvrir nos actions, partager vos idées ou construire un projet avec nous.', 'Associations, institutions, donors, researchers or citizens: our door is open. Come and discover our work, share your ideas or build a project with us.')}</p>
         <div class="welcome-cta">
-          <a class="btn btn--solid" href="/a-propos">Qui sommes-nous</a>
-          <a class="btn btn--line" href="/contact">Nous rencontrer</a>
+          <a class="btn btn--solid" href={u('/a-propos', lang)}>{t('Qui sommes-nous', 'Who we are')}</a>
+          <a class="btn btn--line" href={u('/contact', lang)}>{t('Nous rencontrer', 'Meet us')}</a>
         </div>
       </div>
     </div>
@@ -63,14 +69,14 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
   <section class="section" aria-labelledby="news-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="news-title">Dernières nouvelles</h2>
-        <a class="text-link" href="/actualites">Toutes les actualités</a>
+        <h2 id="news-title">{t('Dernières nouvelles', 'Latest news')}</h2>
+        <a class="text-link" href={u('/actualites', lang)}>{t('Toutes les actualités', 'All news')}</a>
       </div>
       <div class="news">
         {une && (
-          <a class="feature" href={`/actualites/${une.id}`}>
+          <a class="feature" href={`${pathFor('actualites', lang)}/${une.id}`}>
             <div class="media"><Cover topic={une.data.topic} color={une.data.color} image={une.data.image} alt={une.data.imageAlt} vt={une.id} /></div>
-            <p class="tag">Actualité <time datetime={une.data.date.toISOString()}>{formatDate(une.data.date)}</time></p>
+            <p class="tag">{labelFor('actualites', lang)} <time datetime={une.data.date.toISOString()}>{formatDate(une.data.date, lang)}</time></p>
             <h3>{une.data.title}</h3>
             <p class="sum">{une.data.summary}</p>
           </a>
@@ -78,8 +84,8 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
         <ul class="latest">
           {latest.map(({ e, kind }) => (
             <li>
-              <p class="tag">{kindLabel[kind]} <time datetime={e.data.date.toISOString()}>{formatDate(e.data.date)}</time></p>
-              <a href={`${kindPath[kind]}/${e.id}`}>{e.data.title}</a>
+              <p class="tag">{labelFor(kind, lang)} <time datetime={e.data.date.toISOString()}>{formatDate(e.data.date, lang)}</time></p>
+              <a href={`${pathFor(kind, lang)}/${e.id}`}>{e.data.title}</a>
             </li>
           ))}
         </ul>
@@ -89,12 +95,12 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
 
   <section class="section section--mist" aria-labelledby="hl-title">
     <div class="wrap">
-      <h2 id="hl-title">À découvrir</h2>
+      <h2 id="hl-title">{t('À découvrir', 'Explore')}</h2>
       <ul class="highlights">
-        <li><a href="/expertise"><div class="media"><img src="/images/projets/asc-formation.webp" alt="" loading="lazy" width="1536" height="1024" /></div><h3>Notre expertise</h3><p>Sept domaines de service pour vos projets de santé.</p></a></li>
-        <li><a href="/conseils-sante"><div class="media"><Cover topic="Conseils santé" color="eau" /></div><h3>Conseils santé</h3><p>Choléra, grossesse, vaccination, cancer du sein et plus.</p></a></li>
-        <li><a href="/evenements"><div class="media"><img src="/images/projets/vih-sensibilisation.webp" alt="" loading="lazy" width="1536" height="1024" /></div><h3>Événements et webinaires</h3><p>Nos rencontres, formations et webinaires.</p></a></li>
-        <li><a href="/projets"><div class="media"><img src="/images/projets/tuberculose.webp" alt="" loading="lazy" width="1536" height="1024" /></div><h3>Nos projets</h3><p>Suivi communautaire, VIH, tuberculose, agents de santé.</p></a></li>
+        <li><a href={u('/expertise', lang)}><div class="media"><img src="/images/projets/asc-formation.webp" alt="" loading="lazy" width="1536" height="1024" /></div><h3>{t('Notre expertise', 'Our expertise')}</h3><p>{t('Sept domaines de service pour vos projets de santé.', 'Seven service areas for your health projects.')}</p></a></li>
+        <li><a href={u('/conseils-sante', lang)}><div class="media"><Cover topic={t('Conseils santé', 'Health tips')} color="eau" /></div><h3>{t('Conseils santé', 'Health tips')}</h3><p>{t('Choléra, grossesse, vaccination, cancer du sein et plus.', 'Cholera, pregnancy, vaccination, breast cancer and more.')}</p></a></li>
+        <li><a href={u('/evenements', lang)}><div class="media"><img src="/images/projets/vih-sensibilisation.webp" alt="" loading="lazy" width="1536" height="1024" /></div><h3>{t('Événements et webinaires', 'Events and webinars')}</h3><p>{t('Nos rencontres, formations et webinaires.', 'Our meetings, trainings and webinars.')}</p></a></li>
+        <li><a href={u('/projets', lang)}><div class="media"><img src="/images/projets/tuberculose.webp" alt="" loading="lazy" width="1536" height="1024" /></div><h3>{t('Nos projets', 'Our projects')}</h3><p>{t('Suivi communautaire, VIH, tuberculose, agents de santé.', 'Community-led monitoring, HIV, tuberculosis, health workers.')}</p></a></li>
       </ul>
     </div>
   </section>
@@ -102,9 +108,9 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
   <section class="section where" aria-labelledby="where-title">
     <div class="wrap where-grid">
       <div>
-        <h2 id="where-title">Où nous travaillons</h2>
-        <p class="lead">Nos équipes sont présentes dans quatre régions du Cameroun, au plus près des districts de santé et des communautés.</p>
-        <a class="text-link" href="/a-propos#ou-nous-travaillons">Nos antennes</a>
+        <h2 id="where-title">{t('Où nous travaillons', 'Where we work')}</h2>
+        <p class="lead">{t('Nos équipes sont présentes dans quatre régions du Cameroun, au plus près des districts de santé et des communautés.', 'Our teams are present in four regions of Cameroon, close to health districts and communities.')}</p>
+        <a class="text-link" href={u('/a-propos#ou-nous-travaillons', lang)}>{t('Nos antennes', 'Our offices')}</a>
       </div>
       <ul class="offices">
         {antennes.map((a) => (
@@ -118,16 +124,16 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 id="exp-title">Notre expertise</h2>
-          <p class="lead">Nos consultants accompagnent institutions, bailleurs, ONG et chercheurs.</p>
+          <h2 id="exp-title">{t('Notre expertise', 'Our expertise')}</h2>
+          <p class="lead">{t('Nos consultants accompagnent institutions, bailleurs, ONG et chercheurs.', 'Our consultants support institutions, donors, NGOs and researchers.')}</p>
         </div>
-        <a class="text-link" href="/expertise">Toute notre expertise</a>
+        <a class="text-link" href={u('/expertise', lang)}>{t('Toute notre expertise', 'All our expertise')}</a>
       </div>
       <ul class="expertise">
         {services.map((sv) => (
-          <li><a href={`/expertise#${sv.slug}`}><h3>{sv.title}</h3><p>{sv.text}</p></a></li>
+          <li><a href={u(`/expertise#${sv.slug}`, lang)}><h3>{sv.title}</h3><p>{sv.text}</p></a></li>
         ))}
-        <li class="ask"><a href="/collaborer"><h3>Un besoin précis ?</h3><p>Décrivez votre projet, nous vous proposons une équipe et une approche.</p><span class="btn btn--light">Demander notre appui</span></a></li>
+        <li class="ask"><a href={u('/collaborer', lang)}><h3>{t('Un besoin précis ?', 'A specific need?')}</h3><p>{t('Décrivez votre projet, nous vous proposons une équipe et une approche.', 'Describe your project and we will propose a team and an approach.')}</p><span class="btn btn--light">{t('Demander notre appui', 'Request our support')}</span></a></li>
       </ul>
     </div>
   </section>
@@ -135,41 +141,41 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
   <section class="section" aria-labelledby="ev-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="ev-title">Événements et webinaires</h2>
-        <a class="text-link" href="/evenements">Tous les événements</a>
+        <h2 id="ev-title">{t('Événements et webinaires', 'Events and webinars')}</h2>
+        <a class="text-link" href={u('/evenements', lang)}>{t('Tous les événements', 'All events')}</a>
       </div>
       {upcoming.length ? upcoming.slice(0, 3).map((e) => <EventRow entry={e} />) : (
         <div class="ev-empty">
-          <p><strong>Nos prochains webinaires seront annoncés ici.</strong> Formations à distance, partage de résultats de projets, débats sur la santé publique : inscrivez-vous pour recevoir les invitations.</p>
-          <a class="btn btn--solid" href={`mailto:${site.email}?subject=${encodeURIComponent('Recevoir les invitations aux webinaires APSCA')}`}>Recevoir les invitations</a>
+          <p><strong>{t('Nos prochains webinaires seront annoncés ici.', 'Our next webinars will be announced here.')}</strong> {t('Formations à distance, partage de résultats de projets, débats sur la santé publique : inscrivez-vous pour recevoir les invitations.', 'Online training, sharing project results, public health debates: sign up to receive the invitations.')}</p>
+          <a class="btn btn--solid" href={`mailto:${site.email}?subject=${invite}`}>{t('Recevoir les invitations', 'Get the invitations')}</a>
         </div>
       )}
     </div>
   </section>
 
-  <section class="panels" aria-label="Travailler avec APSCA">
+  <section class="panels" aria-label={t('Travailler avec APSCA', 'Working with APSCA')}>
     <div class="panel">
       <img src="/images/projets/suivi-communautaire.webp" alt="" loading="lazy" width="1536" height="1024" />
       <div class="panel-text">
-        <h2>Collaborer</h2>
-        <p>Missions de consultance, études, suivi-évaluation, appui à la mise en œuvre : nos experts travaillent avec vous.</p>
-        <a class="btn btn--solid" href="/collaborer">Demander notre appui</a>
+        <h2>{t('Collaborer', 'Work with us')}</h2>
+        <p>{t('Missions de consultance, études, suivi-évaluation, appui à la mise en œuvre : nos experts travaillent avec vous.', 'Consultancy assignments, studies, monitoring and evaluation, implementation support: our experts work with you.')}</p>
+        <a class="btn btn--solid" href={u('/collaborer', lang)}>{t('Demander notre appui', 'Request our support')}</a>
       </div>
     </div>
     <div class="panel flip">
       <img src="/images/actualites/csu-garoua-couverture.webp" alt="" loading="lazy" width="1600" height="1000" />
       <div class="panel-text">
-        <h2>Devenir partenaire</h2>
-        <p>Institutions publiques, partenaires techniques et financiers, organisations communautaires : construisons ensemble des programmes utiles aux familles.</p>
-        <a class="btn btn--solid" href="/contact">Nous contacter</a>
+        <h2>{t('Devenir partenaire', 'Become a partner')}</h2>
+        <p>{t('Institutions publiques, partenaires techniques et financiers, organisations communautaires : construisons ensemble des programmes utiles aux familles.', 'Public institutions, technical and financial partners, community organisations: let us build programmes that make a difference for families.')}</p>
+        <a class="btn btn--solid" href={u('/contact', lang)}>{t('Nous contacter', 'Contact us')}</a>
       </div>
     </div>
     <div class="panel">
       <img src="/images/actualites/sida-garoua-08.webp" alt="" loading="lazy" width="1100" height="1467" class="tall" />
       <div class="panel-text">
-        <h2>Rejoindre l’équipe</h2>
-        <p>Professionnels de santé, agents communautaires, spécialistes des données et de la recherche : proposez votre candidature.</p>
-        <a class="btn btn--solid" href="/nous-rejoindre">Voir les opportunités</a>
+        <h2>{t('Rejoindre l’équipe', 'Join the team')}</h2>
+        <p>{t('Professionnels de santé, agents communautaires, spécialistes des données et de la recherche : proposez votre candidature.', 'Health professionals, community workers, data and research specialists: send us your application.')}</p>
+        <a class="btn btn--solid" href={u('/nous-rejoindre', lang)}>{t('Voir les opportunités', 'See opportunities')}</a>
       </div>
     </div>
   </section>
@@ -177,17 +183,16 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
   <section class="newsletter" aria-labelledby="nl-title">
     <div class="wrap nl-grid">
       <div>
-        <h2 id="nl-title">Recevez nos actualités</h2>
-        <p>Nos activités, nos conseils santé et les invitations à nos webinaires.</p>
+        <h2 id="nl-title">{t('Recevez nos actualités', 'Get our news')}</h2>
+        <p>{t('Nos activités, nos conseils santé et les invitations à nos webinaires.', 'Our activities, health tips and invitations to our webinars.')}</p>
       </div>
       <div class="nl-actions">
-        <a class="btn btn--white" href={`mailto:${site.email}?subject=${subscribe}`}>M’inscrire par email</a>
+        <a class="btn btn--white" href={`mailto:${site.email}?subject=${subscribe}`}>{t('M’inscrire par email', 'Subscribe by email')}</a>
         <Social light size={24} />
       </div>
     </div>
   </section>
 </Base>
-
 <style>
   .welcome { padding: clamp(3rem, 7vw, 6rem) 0; background: linear-gradient(180deg, #fff 0 30%, var(--mist) 30% 100%); }
   .welcome-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }

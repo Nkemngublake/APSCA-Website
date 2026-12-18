@@ -1,6 +1,8 @@
 ---
 import Cover from './Cover.astro';
 import { formatDate } from '../lib/content';
+import { langOf } from '../i18n';
+const lang = langOf(Astro.url);
 interface Props { href: string; data: any; headingLevel?: 'h2' | 'h3'; }
 const { href, data, headingLevel = 'h3' } = Astro.props;
 const H = headingLevel;
@@ -8,7 +10,7 @@ const H = headingLevel;
 <article class="card">
   <a href={href} class="card-link">
     <div class="media"><Cover topic={data.topic} color={data.color} image={data.image} alt={data.imageAlt} vt={href.split('/').filter(Boolean).pop()} /></div>
-    <p class="meta"><time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>{data.place && <span>{data.place}</span>}</p>
+    <p class="meta"><time datetime={data.date.toISOString()}>{formatDate(data.date, lang)}</time>{data.place && <span>{data.place}</span>}</p>
     <H class="card-title"><span>{data.title}</span></H>
     <p class="summary">{data.summary}</p>
   </a>

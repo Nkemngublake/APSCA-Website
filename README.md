@@ -63,3 +63,12 @@ npm run build    # site final dans dist/
 ## Mise en ligne
 
 Hébergé sur Vercel, relié à ce dépôt GitHub. Chaque branche reçoit un lien d’aperçu. Le site public change seulement quand une modification arrive sur la branche `main`.
+
+## Version anglaise
+
+Le site existe en français (à la racine) et en anglais (sous /en/).
+
+- Chaque article a deux fichiers portant le même nom : `src/content/actualites/mon-article.md` (français) et `src/content/en/actualites/mon-article.md` (anglais). Même chose pour les conseils santé dans `src/content/en/conseils/`. Les photos sont partagées.
+- Les textes des pages sont écrits dans les deux langues, sous la forme `t('texte français', 'English text')`.
+- Les menus, services, projets et objectifs ont leur version anglaise dans `src/data/site.ts`.
+- Le bouton FR | EN en haut de chaque page mène à la même page dans l’autre langue.

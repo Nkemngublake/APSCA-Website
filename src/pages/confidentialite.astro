@@ -2,20 +2,36 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { site } from '../data/site';
+import { langOf } from '../i18n';
+const lang = langOf(Astro.url);
 ---
-<Base title="Confidentialité">
-  <PageHead title="Politique de confidentialité" />
+<Base title={lang === 'en' ? 'Privacy' : 'Confidentialité'}>
+  <PageHead title={lang === 'en' ? 'Privacy policy' : 'Politique de confidentialité'} />
   <section class="section"><div class="wrap prose">
-    <p>APSCA respecte vos données personnelles, conformément à la loi n° 2024/017 du 23 décembre 2024 relative à la protection des données à caractère personnel au Cameroun.</p>
-    <h2>Ce que nous collectons</h2>
-    <p>Ce site ne comporte ni compte utilisateur, ni outil de publicité, et n’enregistre aucune donnée. Nous ne recevons vos informations que lorsque vous nous écrivez par email, y compris par le formulaire de collaboration : votre nom, votre adresse email, et ce que vous choisissez d’envoyer (par exemple un CV).</p>
-    <h2>Pourquoi et combien de temps</h2>
-    <p>Nous utilisons ces informations uniquement pour vous répondre ou, pour une candidature, pour l’examiner. Une candidature non retenue est supprimée au plus tard deux ans après sa réception.</p>
-    <h2>Qui y a accès</h2>
-    <p>Seules les personnes d’APSCA chargées de répondre ou du recrutement. Nous ne vendons ni ne transmettons vos données à des tiers.</p>
-    <h2>Vos droits</h2>
-    <p>Vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
-    <h2>Liens externes</h2>
-    <p>Les boutons Facebook, LinkedIn et WhatsApp sont de simples liens. Ces services n’enregistrent rien tant que vous ne cliquez pas dessus ; ensuite, leurs propres règles s’appliquent.</p>
+    {lang === 'en' ? (<>
+      <p>APSCA respects your personal data, in line with Law No. 2024/017 of 23 December 2024 on the protection of personal data in Cameroon.</p>
+      <h2>What we collect</h2>
+      <p>This site has no user accounts and no advertising tools, and it records no data. We only receive your information when you write to us by email, including through the collaboration form: your name, your email address, and whatever you choose to send (a CV, for instance).</p>
+      <h2>Why and for how long</h2>
+      <p>We use this information only to reply to you or, for an application, to review it. An unsuccessful application is deleted no later than two years after we receive it.</p>
+      <h2>Who has access</h2>
+      <p>Only the APSCA staff in charge of replying or of recruitment. We do not sell or pass on your data to third parties.</p>
+      <h2>Your rights</h2>
+      <p>You can ask to see, correct or delete your data by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <h2>External links</h2>
+      <p>The Facebook, LinkedIn and WhatsApp buttons are plain links. These services record nothing until you click them; after that, their own rules apply.</p>
+    </>) : (<>
+      <p>APSCA respecte vos données personnelles, conformément à la loi n° 2024/017 du 23 décembre 2024 relative à la protection des données à caractère personnel au Cameroun.</p>
+      <h2>Ce que nous collectons</h2>
+      <p>Ce site ne comporte ni compte utilisateur, ni outil de publicité, et n’enregistre aucune donnée. Nous ne recevons vos informations que lorsque vous nous écrivez par email, y compris par le formulaire de collaboration : votre nom, votre adresse email, et ce que vous choisissez d’envoyer (par exemple un CV).</p>
+      <h2>Pourquoi et combien de temps</h2>
+      <p>Nous utilisons ces informations uniquement pour vous répondre ou, pour une candidature, pour l’examiner. Une candidature non retenue est supprimée au plus tard deux ans après sa réception.</p>
+      <h2>Qui y a accès</h2>
+      <p>Seules les personnes d’APSCA chargées de répondre ou du recrutement. Nous ne vendons ni ne transmettons vos données à des tiers.</p>
+      <h2>Vos droits</h2>
+      <p>Vous pouvez demander à consulter, corriger ou supprimer vos données en écrivant à <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <h2>Liens externes</h2>
+      <p>Les boutons Facebook, LinkedIn et WhatsApp sont de simples liens. Ces services n’enregistrent rien tant que vous ne cliquez pas dessus ; ensuite, leurs propres règles s’appliquent.</p>
+    </>)}
   </div></section>
 </Base>

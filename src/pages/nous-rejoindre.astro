@@ -1,25 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { site } from '../data/site';
-const subject = encodeURIComponent('Candidature spontanée');
+import { dataFor } from '../data/site';
+import { langOf, tr, u } from '../i18n';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const { site } = dataFor(lang);
+const subject = encodeURIComponent(t('Candidature spontanée', 'Unsolicited application'));
 ---
-<Base title="Nous rejoindre" description="Rejoindre APSCA : offres d’emploi, bénévolat et candidatures spontanées.">
-  <PageHead title="Nous rejoindre" intro="Professionnels de santé, agents communautaires, spécialistes des données ou de la communication : votre engagement compte." />
+<Base title={t('Nous rejoindre', 'Careers')} description={t('Rejoindre APSCA : offres d’emploi, bénévolat et candidatures spontanées.', 'Join APSCA: job offers, volunteering and unsolicited applications.')}>
+  <PageHead title={t('Nous rejoindre', 'Join us')} intro={t('Professionnels de santé, agents communautaires, spécialistes des données ou de la communication : votre engagement compte.', 'Health professionals, community workers, data or communication specialists: your commitment matters.')} />
   <section class="section">
     <div class="wrap two">
       <div class="prose">
-        <h2>Offres en cours</h2>
-        <p class="empty">Aucune offre n’est ouverte pour le moment. Les nouvelles offres sont publiées ici et sur nos pages Facebook et LinkedIn.</p>
-        <h2>Candidature spontanée</h2>
-        <p>Envoyez votre CV (PDF) et une courte lettre de motivation par email, en précisant le domaine et la région qui vous intéressent.</p>
-        <p><a class="btn btn--solid" href={`mailto:${site.email}?subject=${subject}`}>Envoyer ma candidature</a></p>
-        <p class="small">Adresse : <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <h2>{t('Offres en cours', 'Current openings')}</h2>
+        <p class="empty">{t('Aucune offre n’est ouverte pour le moment. Les nouvelles offres sont publiées ici et sur nos pages Facebook et LinkedIn.', 'There are no openings at the moment. New openings are published here and on our Facebook and LinkedIn pages.')}</p>
+        <h2>{t('Candidature spontanée', 'Unsolicited application')}</h2>
+        <p>{t('Envoyez votre CV (PDF) et une courte lettre de motivation par email, en précisant le domaine et la région qui vous intéressent.', 'Send your CV (PDF) and a short cover letter by email, stating the field and the region you are interested in.')}</p>
+        <p><a class="btn btn--solid" href={`mailto:${site.email}?subject=${subject}`}>{t('Envoyer ma candidature', 'Send my application')}</a></p>
+        <p class="small">{t('Adresse', 'Address')} : <a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
       <aside class="note">
-        <h2>Vos données</h2>
-        <p>Votre CV est lu uniquement par l’équipe d’APSCA chargée du recrutement. Il n’est jamais transmis à des tiers. Vous pouvez demander à tout moment qu’il soit supprimé en écrivant à la même adresse.</p>
-        <p><a href="/confidentialite">Politique de confidentialité</a></p>
+        <h2>{t('Vos données', 'Your data')}</h2>
+        <p>{t('Votre CV est lu uniquement par l’équipe d’APSCA chargée du recrutement. Il n’est jamais transmis à des tiers. Vous pouvez demander à tout moment qu’il soit supprimé en écrivant à la même adresse.', 'Your CV is read only by the APSCA team in charge of recruitment. It is never passed on to third parties. You can ask for it to be deleted at any time by writing to the same address.')}</p>
+        <p><a href={u('/confidentialite', lang)}>{t('Politique de confidentialité', 'Privacy policy')}</a></p>
       </aside>
     </div>
   </section>

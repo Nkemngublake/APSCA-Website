@@ -1,32 +1,36 @@
 ---
-import { site, services } from '../data/site';
+import { dataFor } from '../data/site';
+import { langOf, tr, u } from '../i18n';
 import Social from './Social.astro';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const { site, services } = dataFor(lang);
 const year = new Date().getFullYear();
 const cols = [
-  { title: 'Qui sommes-nous', links: [['/a-propos', 'Notre mission'], ['/projets', 'Nos projets'], ['/nous-rejoindre', 'Carrières'], ['/contact', 'Contact']] },
-  { title: 'Notre expertise', links: [...services.slice(0, 5).map((s) => [`/expertise#${s.slug}`, s.title]), ['/collaborer', 'Collaborer avec nous']] },
-  { title: 'Salle de presse', links: [['/actualites', 'Actualités'], ['/evenements', 'Événements et webinaires'], ['/conseils-sante', 'Conseils santé'], ['/rss.xml', 'Flux RSS']] },
+  { title: t('Qui sommes-nous', 'Who we are'), links: [['/a-propos', t('Notre mission', 'Our mission')], ['/projets', t('Nos projets', 'Our projects')], ['/nous-rejoindre', t('Carrières', 'Careers')], ['/contact', 'Contact']] },
+  { title: t('Notre expertise', 'Our expertise'), links: [...services.slice(0, 5).map((s) => [`/expertise#${s.slug}`, s.title]), ['/collaborer', t('Collaborer avec nous', 'Work with us')]] },
+  { title: t('Salle de presse', 'Newsroom'), links: [['/actualites', t('Actualités', 'News')], ['/evenements', t('Événements et webinaires', 'Events and webinars')], ['/conseils-sante', t('Conseils santé', 'Health tips')], ['/rss.xml', t('Flux RSS', 'RSS feed')]] },
 ];
 ---
 <footer class="site-footer">
   <div class="wrap grid">
     <div class="about">
-      <a href="/" class="brand"><img src="/logo-mark.png" alt="" width="52" height="52" /><span>APSCA</span></a>
+      <a href={u('/', lang)} class="brand"><img src="/logo-mark.png" alt="" width="52" height="52" /><span>APSCA</span></a>
       <p class="sign">{site.tagline}.</p>
-      <p>{site.fullName}. ONG apolitique, laïque et à but non lucratif. Siège à {site.city}. Antennes à Ngaoundéré, Garoua et Maroua.</p>
+      <p>{t(`${site.fullName}. ONG apolitique, laïque et à but non lucratif. Siège à ${site.city}. Antennes à Ngaoundéré, Garoua et Maroua.`, `${site.fullName}. A non-partisan, secular, non-profit NGO. Head office in ${site.city}. Regional offices in Ngaoundéré, Garoua and Maroua.`)}</p>
       <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       <Social light />
     </div>
     {cols.map((c) => (
       <nav aria-label={c.title}>
         <h2>{c.title}</h2>
-        <ul>{c.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        <ul>{c.links.map(([href, label]) => <li><a href={u(href, lang)}>{label}</a></li>)}</ul>
       </nav>
     ))}
   </div>
   <div class="wrap legal">
-    <p>© {year} APSCA. Tous droits réservés.</p>
-    <p><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a></p>
+    <p>{t(`© ${year} APSCA. Tous droits réservés.`, `© ${year} APSCA. All rights reserved.`)}</p>
+    <p><a href={u('/mentions-legales', lang)}>{t('Mentions légales', 'Legal notice')}</a><a href={u('/confidentialite', lang)}>{t('Confidentialité', 'Privacy')}</a></p>
   </div>
 </footer>
 

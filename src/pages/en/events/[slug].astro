@@ -1,0 +1,10 @@
+---
+import EventPage from '../../evenements/[slug].astro';
+import { events } from '../../../lib/content';
+export async function getStaticPaths() {
+  const { upcoming, past } = await events();
+  return [...upcoming, ...past].map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<EventPage entry={entry} />

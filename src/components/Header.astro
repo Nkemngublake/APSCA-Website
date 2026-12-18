@@ -1,37 +1,47 @@
 ---
-import { menu, services, site } from '../data/site';
+import { dataFor } from '../data/site';
 import { published } from '../lib/content';
+import { langOf, otherLang, tr, u } from '../i18n';
 import Social from './Social.astro';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const { menu, services, site } = dataFor(lang);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const conseils = (await published('conseils')).slice(0, 5);
+const conseils = (await published('conseils', lang)).slice(0, 5);
 const items = menu.map((m) => ({
   ...m,
-  links: m.links === 'services'
-    ? [...services.map((s) => ({ href: `/expertise#${s.slug}`, label: s.title })), { href: '/collaborer', label: 'Demander notre appui' }]
-    : [...(m.fromConseils ? conseils.map((c) => ({ href: `/conseils-sante/${c.id}`, label: c.data.title })) : []), ...(m.links as any[])],
+  href: u(m.href, lang),
+  links: (m.links === 'services'
+    ? [...services.map((s) => ({ href: `/expertise#${s.slug}`, label: s.title })), { href: '/collaborer', label: t('Demander notre appui', 'Request our support') }]
+    : [...(m.fromConseils ? conseils.map((c) => ({ href: `/conseils-sante/${c.id}`, label: c.data.title })) : []), ...(m.links as any[])]
+  ).map((l: any) => ({ ...l, href: u(l.href, lang) })),
 }));
-const active = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const active = (href: string) => path === href || (href !== '/' && href !== '/en/' && path.startsWith(href));
+const other = otherLang(Astro.url.pathname);
 ---
 <div class="topbar">
   <div class="wrap tb">
-    <p>Siège : {site.city}. Antennes : Ngaoundéré, Garoua, Maroua</p>
+    <p>{t(`Siège : ${site.city}. Antennes : Ngaoundéré, Garoua, Maroua`, `Head office: ${site.city}. Regional offices: Ngaoundéré, Garoua, Maroua`)}</p>
     <div class="tb-right">
       <a href={`mailto:${site.email}`}>{site.email}</a>
       <Social light size={16} />
-      <span class="lang" title="Langue du site">FR</span>
+      <div class="langs" role="group" aria-label={t('Langue du site', 'Site language')}>
+        {lang === 'fr' ? <span aria-current="true">FR</span> : <a href={other.href} hreflang="fr" lang="fr" aria-label="Version française">FR</a>}
+        {lang === 'en' ? <span aria-current="true">EN</span> : <a href={other.href} hreflang="en" lang="en" aria-label="English version">EN</a>}
+      </div>
     </div>
   </div>
 </div>
 <header class="site-header">
   <div class="wrap bar">
-    <a href="/" class="brand" aria-label="APSCA, page d'accueil">
+    <a href={u('/', lang)} class="brand" aria-label={t("APSCA, page d'accueil", 'APSCA, home page')}>
       <img src="/logo-mark.png" alt="" width="48" height="48" />
-      <span class="brand-text"><strong>APSCA</strong><small>Action pour la Promotion de la Santé au Cameroun</small></span>
+      <span class="brand-text"><strong>APSCA</strong><small>{site.fullName}</small></span>
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
       <span class="menu-icon" aria-hidden="true"></span><span>Menu</span>
     </button>
-    <nav id="menu" class="menu" aria-label="Navigation principale">
+    <nav id="menu" class="menu" aria-label={t('Navigation principale', 'Main navigation')}>
       <ul class="top">
         {items.map((m, i) => (
           <li class="has-sub">
@@ -43,7 +53,7 @@ const active = (href: string) => path === href || (href !== '/' && path.startsWi
                 <div class="sub-intro">
                   <p class="sub-title">{m.label}</p>
                   <p>{m.intro}</p>
-                  <a class="text-link" href={m.href}>Découvrir</a>
+                  <a class="text-link" href={m.href}>{t('Découvrir', 'Explore')}</a>
                 </div>
                 <ul class="sub-links">
                   {m.links.map((l: any) => <li><a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a></li>)}
@@ -53,7 +63,10 @@ const active = (href: string) => path === href || (href !== '/' && path.startsWi
           </li>
         ))}
       </ul>
-      <a href="/collaborer" class="btn btn--solid menu-cta">Collaborer</a>
+      <div class="menu-langs">
+        <a href={other.href} hreflang={other.lang} lang={other.lang}>{other.lang === 'en' ? 'English version' : 'Version française'}</a>
+      </div>
+      <a href={u('/collaborer', lang)} class="btn btn--solid menu-cta">{t('Collaborer', 'Work with us')}</a>
     </nav>
   </div>
 </header>
@@ -90,7 +103,11 @@ const active = (href: string) => path === href || (href !== '/' && path.startsWi
   .tb-right > a { color: #cfe3f6; text-decoration: none; }
   .tb-right > a:hover { color: #fff; }
   .tb-right :global(.social span) { display: none; }
-  .lang { border: 1px solid #3b4d78; border-radius: 4px; padding: 1px 7px; font-weight: 700; color: #fff; }
+  .langs { display: inline-flex; border: 1px solid #3b4d78; border-radius: 6px; overflow: hidden; font-weight: 700; font-size: .8rem; }
+  .langs > * { padding: 2px 9px; color: #b9c8e0; text-decoration: none; transition: background .25s, color .25s; }
+  .langs a:hover { color: #fff; background: #1e3263; }
+  .langs [aria-current] { background: var(--sky); color: #fff; }
+  .menu-langs { display: none; }
   .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .86); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--line); transition: box-shadow .4s var(--ease), border-color .4s var(--ease); }
   .site-header.scrolled { box-shadow: 0 10px 30px -18px rgba(13, 26, 58, .35); border-color: transparent; }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 82px; transition: min-height .4s var(--ease); }
@@ -144,6 +161,8 @@ const active = (href: string) => path === href || (href !== '/' && path.startsWi
     .sub-links { columns: 1; }
     .sub-links a { padding: 12px 12px; }
     .menu-cta { justify-content: center; }
+    .menu-langs { display: block; padding: 8px 0; }
+    .menu-langs a { font-weight: 650; }
   }
   @media (max-width: 560px) { .tb-right > a { display: none; } }
 </style>

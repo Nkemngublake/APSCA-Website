@@ -3,15 +3,18 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import Social from '../../components/Social.astro';
-import { published } from '../../lib/content';
-const items = await published('actualites');
+import { published, pathFor } from '../../lib/content';
+import { langOf, tr } from '../../i18n';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const items = await published('actualites', lang);
 ---
-<Base title="Actualités" description="Les activités d’APSCA sur le terrain : réunions, sensibilisations, formations.">
-  <PageHead title="Actualités" intro="Nos activités sur le terrain, nos rencontres avec les communautés et nos partenaires.">
-    <div class="follow"><span>Suivez-nous aussi sur</span><Social /></div>
+<Base title={t('Actualités', 'News')} description={t('Les activités d’APSCA sur le terrain : réunions, sensibilisations, formations.', 'APSCA’s work in the field: meetings, awareness sessions, trainings.')}>
+  <PageHead title={t('Actualités', 'News')} intro={t('Nos activités sur le terrain, nos rencontres avec les communautés et nos partenaires.', 'Our work in the field, our meetings with communities and partners.')}>
+    <div class="follow"><span>{t('Suivez-nous aussi sur', 'Follow us on')}</span><Social /></div>
   </PageHead>
   <section class="section"><div class="wrap list">
-    {items.map((a, i) => <ArticleCard href={`/actualites/${a.id}`} data={a.data} headingLevel="h2" />)}
+    {items.map((a) => <ArticleCard href={`${pathFor('actualites', lang)}/${a.id}`} data={a.data} headingLevel="h2" />)}
   </div></section>
 </Base>
 <style>

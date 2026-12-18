@@ -2,30 +2,33 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Social from '../components/Social.astro';
-import { site, antennes } from '../data/site';
+import { dataFor } from '../data/site';
+import { langOf, tr, u } from '../i18n';
+const lang = langOf(Astro.url);
+const t = tr(lang);
+const { site, antennes } = dataFor(lang);
 ---
-<Base title="Contact" description="Contacter APSCA, Action pour la Promotion de la Santé au Cameroun.">
-  <PageHead title="Contact" intro="Une question, une demande des médias : écrivez-nous.">
-    <p>Pour une mission de consultance, une étude ou un partenariat, utilisez notre <a href="/collaborer">formulaire de collaboration</a>.</p>
+<Base title="Contact" description={t('Contacter APSCA, Action pour la Promotion de la Santé au Cameroun.', 'Contact APSCA, Action for Health Promotion in Cameroon.')}>
+  <PageHead title="Contact" intro={t('Une question, une demande des médias : écrivez-nous.', 'A question or a media request: write to us.')}>
+    <p>{t('Pour une mission de consultance, une étude ou un partenariat, utilisez notre', 'For a consultancy assignment, a study or a partnership, use our')} <a href={u('/collaborer', lang)}>{t('formulaire de collaboration', 'collaboration form')}</a>.</p>
   </PageHead>
   <section class="section">
     <div class="wrap grid">
       <div class="block">
         <h2>Email</h2>
         <p><a class="big" href={`mailto:${site.email}`}>{site.email}</a></p>
-        
       </div>
       <div class="block">
-        <h2>Réseaux sociaux</h2>
+        <h2>{t('Réseaux sociaux', 'Social media')}</h2>
         <Social size={26} />
       </div>
       <div class="block">
-        <h2>Nos bureaux</h2>
+        <h2>{t('Nos bureaux', 'Our offices')}</h2>
         <ul class="offices">{antennes.map((a) => <li><strong>{a.city}</strong> ({a.region}){a.note ? `, ${a.note.toLowerCase()}` : ''}</li>)}</ul>
       </div>
     </div>
     <div class="wrap">
-      <p class="health">Besoin de soins ? APSCA ne donne pas de consultations en ligne. En cas de signe inquiétant, allez au centre de santé le plus proche sans attendre.</p>
+      <p class="health">{t('Besoin de soins ? APSCA ne donne pas de consultations en ligne. En cas de signe inquiétant, allez au centre de santé le plus proche sans attendre.', 'Need care? APSCA does not give online consultations. If you notice a worrying sign, go to the nearest health centre without delay.')}</p>
     </div>
   </section>
 </Base>
