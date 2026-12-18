@@ -45,7 +45,8 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
   <section class="welcome" aria-labelledby="welcome-title">
     <div class="wrap welcome-grid">
       <figure class="welcome-photo">
-        <img src="/images/bienvenue-apsca.webp" width="1080" height="1440" loading="lazy" alt="Un responsable d’APSCA accueille les visiteurs devant la banderole de l’association" />
+        <img src="/images/bienvenue-apsca.webp" width="1080" height="1440" loading="lazy" alt="Dr Jean Bosco Elat, Directeur d’APSCA, devant la banderole d’accueil de l’association" />
+        <figcaption><strong>Dr Jean Bosco Elat</strong>Directeur d’APSCA</figcaption>
       </figure>
       <div class="welcome-text">
         <h2 id="welcome-title">Bienvenue chez APSCA</h2>
@@ -193,6 +194,8 @@ const subscribe = encodeURIComponent('Inscription aux actualités APSCA');
   .welcome-photo { margin: 0; position: relative; }
   .welcome-photo::before { content: ""; position: absolute; inset: 1.25rem -1.25rem -1.25rem 1.25rem; border: 3px solid var(--gold); border-radius: 18px; z-index: 0; }
   .welcome-photo img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(13, 26, 58, .45); }
+  .welcome-photo figcaption { position: relative; z-index: 2; margin: -2.5rem 0 0 -1rem; display: inline-flex; flex-direction: column; background: var(--indigo); color: #fff; padding: .8rem 1.1rem; border-radius: 10px; font-size: .9rem; line-height: 1.3; box-shadow: 0 12px 30px -12px rgba(13,26,58,.5); }
+  .welcome-photo figcaption strong { font-size: 1.05rem; }
   .welcome-text h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); font-variation-settings: "wdth" 112; line-height: 1.02; margin: 0 0 1.25rem; color: var(--indigo); }
   .welcome-text .lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.55; color: var(--ink); }
   .welcome-text p { max-width: 60ch; }
